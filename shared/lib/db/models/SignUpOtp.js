@@ -1,7 +1,8 @@
 // models/SignUpOtp.js
-import  mongoose, { model } from  "mongoose";
+import { Schema } from "mongoose";
+import connectToUserDb from "../connections/userDb";
 
-const signUpOtpSchema = new mongoose.Schema(
+const signUpOtpSchema = Schema(
   {
     firstName: { type: String, required: true },
     lastName: { type: String, default: null },
@@ -15,5 +16,13 @@ const signUpOtpSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const SignUpOtp = mongoose.models?.SignUpOtp || model("SignUpOtp", signUpOtpSchema);
-export default SignUpOtp;
+let SignUpOtp;
+
+export default async function getSignUpOtpModel() {
+  const conn = await connectToUserDb();
+  if (!SignUpOtp) {
+    SignUpOtp =
+      conn.models.SignUpOtp || conn.model("SignUpOtp", signUpOtpSchema);
+  }
+  return SignUpOtp;
+}

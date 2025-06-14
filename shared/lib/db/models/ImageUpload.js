@@ -1,7 +1,9 @@
-// models/ImageIndex.js
-import mongoose, { model } from "mongoose";
+// models/ImageUpload.js
 
-const ImageIndexSchema = new mongoose.Schema(
+import { Schema } from "mongoose";
+import connectToImageUploadDb from "../connections/imageUploadDb";
+
+const ImageUploadSchema = new Schema(
   {
     alias: { type: String, required: true, unique: true },
     deleteHash: { type: String, required: true },
@@ -14,5 +16,12 @@ const ImageIndexSchema = new mongoose.Schema(
 );
 
 // Using mongoose models and checking for existing models to prevent overwriting
-const ImageIndex = mongoose.models?.ImageIndex || model("ImageIndex", ImageIndexSchema);
-export default ImageIndex;
+let ImageUpload;
+
+export default async function getImageUploadModel() {
+  const conn = await connectToImageUploadDb();
+  if (!ImageUpload) {
+    ImageUpload = conn.models.ImageUpload || conn.model("ImageUpload", ImageUploadSchema);
+  }
+  return ImageUpload;
+}

@@ -1,7 +1,8 @@
 // models/ShortUrl.js
-import mongoose, { model } from "mongoose";
+import { Schema } from "mongoose";
+import connectToShortUrlDb from "../connections/shortUrlDb";
 
-const shortUrlSchema = new mongoose.Schema(
+const shortUrlSchema = new Schema(
   {
     alias: { type: String, required: true, minlength: 6, maxlength: 6, unique: true }, // Alias of 6 characters
     longUrl: { type: String, required: true },
@@ -13,5 +14,12 @@ const shortUrlSchema = new mongoose.Schema(
 );
 
 // Using mongoose models and checking for existing models to prevent overwriting
-const ShortUrl = mongoose.models?.ShortUrl || model("ShortUrl", shortUrlSchema);
-export default ShortUrl;
+let ShortUrl;
+
+export default async function getShortUrlModel() {
+  const conn = await connectToShortUrlDb();
+  if (!ShortUrl) {
+    ShortUrl = conn.models.ShortUrl || conn.model("ShortUrl", shortUrlSchema);
+  }
+  return ShortUrl;
+}

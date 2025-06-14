@@ -1,8 +1,10 @@
 // models/User.js
 
-import mongoose, { model } from "mongoose";
+import { Schema } from "mongoose";
+import connectToUserDb from "../connections/userDb";
 
-const userSchema = new mongoose.Schema(
+
+const userSchema = new Schema(
   {
     userId: { type: Number, unique: true, required: true },
     firstName: { type: String, required: true },
@@ -34,5 +36,13 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const User = mongoose.models?.User || model("User", userSchema);
-export default User;
+
+let User;
+
+export default async function getUserModel() {
+  const conn = await connectToUserDb();
+  if (!User) {
+    User = conn.models.User || conn.model("User", userSchema);
+  }
+  return User;
+}
