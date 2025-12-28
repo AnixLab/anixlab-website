@@ -11,5 +11,4 @@ declare global {
   // eslint-disable-next-line no-var
   var _imageUploadDb: CachedConnection | undefined;
   var _shortUrlDb: CachedConnection | undefined;
-  var _aniPicDb: CachedConnection | undefined;
 }
