@@ -1,0 +1,249 @@
+/* styles/base.css */
+
+::selection {
+  color: #fff;
+  background: var(--themeC);
+}
+
+*,
+::after,
+::before {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: 700;
+  color: #08102b;
+
+  @variant dark {
+    color: #f9f6ff;
+  }
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.12rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--themeC);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.9;
+  transition: opacity 0.1s;
+}
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  font-size: 100%;
+  color: inherit;
+  line-height: normal;
+}
+
+input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.dark input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+img {
+  display: block;
+  position: relative;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+}
+
+svg.line,
+svg .line {
+  fill: none !important;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+svg .svgC {
+  fill: var(--themeC);
+}
+
+svg.line .svgC {
+  fill: none;
+  stroke: var(--themeC);
+}
+
+.dark svg .svgC {
+  fill: var(--themeC);
+}
+
+.dark svg.line .svgC {
+  fill: none;
+  stroke: var(--themeC);
+}
+
+/* Unfilled Ads */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
+
+/* Main Element */
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+  overflow-x: hidden;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  top: 0 !important;
+  margin: 0;
+  padding: 0 !important;
+  width: 100%;
+  font-size: 14px;
+  color: #08102b;
+  background-color: #fffdfc;
+  background-color: color-mix(in oklab, var(--themeC) 2%, white);
+  animation: opaCity 1s 0s;
+  -webkit-animation: opaCity 1s 0s;
+
+  @variant dark {
+    background-color: #151313;
+    color: #fffdfc;
+  }
+}
+
+/* Keyframes Animation */
+@keyframes opaCity {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.dark svg.line {
+  fill: none;
+  stroke: currentColor;
+}
+
+.dark::selection,
+.dark a {
+  color: var(--themeC);
+}
+
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  border-color: var(--color-gray-200, currentcolor);
+}
+
+svg {
+  width: 22px;
+  height: 22px;
+}
+
+.theme0 .themePickerOutline0,
+.theme1 .themePickerOutline1,
+.theme2 .themePickerOutline2,
+.theme3 .themePickerOutline3,
+.theme4 .themePickerOutline4,
+.theme5 .themePickerOutline5,
+.theme6 .themePickerOutline6,
+.theme7 .themePickerOutline7,
+.theme8 .themePickerOutline8,
+.theme9 .themePickerOutline9,
+.theme10 .themePickerOutline10 {
+  --tw-ring-color: var(--themeC) !important;
+  --tw-ring-offset-color: #ffffff !important;
+}
+
+/* scrollbar */
+:root {
+  --scrollbar-thumb: oklch(0.923 0.003 48.717);
+  --scrollbar-thumb-hover: oklch(0.709 0.01 56.259);
+  --scrollbar-track: transparent;
+}
+
+.dark {
+  --scrollbar-thumb: oklch(0.268 0.007 34.298);
+  --scrollbar-thumb-hover: oklch(0.553 0.013 58.071);
+  --scrollbar-track: transparent;
+}
+
+/* Global, accessible custom scrollbars */
+* {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* WebKit-based browsers */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 3px solid transparent; /* creates a gap between thumb and track */
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}

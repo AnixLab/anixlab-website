@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@source "../**/*{.js,.jsx,.tsx}";
+
+@import "../styles/utilities.css";
+@import "../styles/theme.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  @import "../styles/base.css";
+}
