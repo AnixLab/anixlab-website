@@ -1,29 +1,83 @@
-import { createAuthClient } from "better-auth/react";
-import {
-  twoFactorClient,
-  usernameClient,
-  emailOTPClient,
-  adminClient,
-  organizationClient,
-} from "better-auth/client/plugins";
-import { ac, roles } from "./permissions";
+"use client";
 
-const AUTH_BASE_URL = process.env.NEXT_PUBLIC_AUTH_BASE_URL;
+import { useEffect, useState, useTransition } from "react";
+import type { Session } from "./types";
 
-if (!AUTH_BASE_URL) {
-  throw new Error("Missing NEXT_PUBLIC_AUTH_BASE_URL env");
+let globalSessionCache: { data: Session | null; timestamp: number } | null = null;
+const CACHE_TTL_MS = 30000; // 30 seconds local client cache
+
+export function useSession() {
+  const [data, setData] = useState<Session | null>(() => {
+    if (globalSessionCache && Date.now() - globalSessionCache.timestamp < CACHE_TTL_MS) {
+      return globalSessionCache.data;
+    }
+    return null;
+  });
+  const [isPendingTransition, startTransition] = useTransition();
+  const [isFetching, setIsFetching] = useState<boolean>(!globalSessionCache);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    if (globalSessionCache && Date.now() - globalSessionCache.timestamp < CACHE_TTL_MS) {
+      startTransition(() => {
+        setData(globalSessionCache?.data ?? null);
+        setIsFetching(false);
+      });
+      return;
+    }
+
+    fetch("/api/auth/session")
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return (await res.json()) as Session | null;
+      })
+      .then((session) => {
+        if (!isMounted) return;
+        globalSessionCache = { data: session, timestamp: Date.now() };
+        startTransition(() => {
+          setData(session);
+          setIsFetching(false);
+        });
+      })
+      .catch(() => {
+        if (!isMounted) return;
+        startTransition(() => {
+          setData(null);
+          setIsFetching(false);
+        });
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  return { data, isPending: isFetching || isPendingTransition };
 }
 
-export const authClient = createAuthClient({
-  baseURL: AUTH_BASE_URL,
-  plugins: [
-    twoFactorClient(),
-    usernameClient(),
-    emailOTPClient(),
-    adminClient({ ac, roles }),
-    organizationClient(),
-  ],
-});
+export function signIn(returnTo?: string) {
+  if (typeof window === "undefined") return;
+  const target = returnTo ?? (window.location.pathname + window.location.search);
+  window.location.assign(new URL(`/api/auth/login?returnTo=${encodeURIComponent(target)}`, window.location.origin).href);
+}
 
-export const { useSession, signIn, signOut, signUp } = authClient;
+export function signUp(returnTo?: string) {
+  signIn(returnTo);
+}
 
+export function signOut(options?: { fetchOptions?: { onSuccess?: () => void } }) {
+  if (typeof window === "undefined") return;
+  globalSessionCache = null;
+  fetch("/api/auth/logout", { method: "POST" })
+    .catch((err) => {
+      console.error("Logout failed:", err);
+    })
+    .finally(() => {
+      if (options?.fetchOptions?.onSuccess) {
+        options.fetchOptions.onSuccess();
+      } else {
+        window.location.assign(new URL("/", window.location.origin).href);
+      }
+    });
+}

@@ -1,10 +1,8 @@
 // components/Navbar.js
 
-import { Suspense } from "react";
 import { Button, IconButton } from "../ui/Button";
 import { IfLoggedIn, IfLoggedOut } from "../../auth/LoggedInWrapper";
 import Profile from "../Profile";
-import LoginSignup from "../../auth/LoginSignup";
 import Link from "next/link";
 
 type MoreIconType =
@@ -91,18 +89,17 @@ export default function Navbar({ appName = "Anix Lab", appSubName = "", moreIcon
               </IfLoggedIn>
               <IfLoggedOut>
                 <li>
-                  <Button htmlFor="loginSignupCheckId" className="rounded-full">
-                    Join Us
-                  </Button>
+                  <Link href="/api/auth/login">
+                    <Button className="rounded-full">
+                      Join Us
+                    </Button>
+                  </Link>
                 </li>
               </IfLoggedOut>
             </ul>
           </div>
         </div>
       </header>
-      <Suspense>
-        <LoginSignup />
-      </Suspense>
     </>
   );
 }

@@ -15,7 +15,7 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap", // Best for avoiding layout shift
 });
-const baseUrl = process.env.BASE_URL!;
+const baseUrl = process.env.BASE_URL ?? "http://localhost:3020";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

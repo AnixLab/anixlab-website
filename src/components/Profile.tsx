@@ -7,9 +7,9 @@ import { usePathname } from "next/navigation";
 import { IconButton } from "./ui/Button";
 import ThemePicker from "./theme/ThemePicker";
 import { twMerge } from "tailwind-merge";
-import { IoColorPaletteOutline, IoSettingsOutline } from "react-icons/io5";
+import { IoColorPaletteOutline, IoSettingsOutline, IoLogOutOutline } from "react-icons/io5";
 import { CgProfile } from "react-icons/cg";
-import { useSession } from "@/auth/client";
+import { useSession, signOut } from "@/auth/client";
 import type { AuthSessionClient } from "@/auth/types";
 
 function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
@@ -50,8 +50,13 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
             </li>
             <li className="border-b"></li>
             <li>
-              <Link href="/setting" className="text-inherit hover:text-theme-450 flex gap-2">
-                <IoSettingsOutline /> Setting
+              <Link
+                href="https://account.anixlab.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-inherit hover:text-theme-450 flex gap-2"
+              >
+                <IoSettingsOutline /> Manage Account
               </Link>
             </li>
             <li
@@ -67,6 +72,16 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
               )}
             >
               <ThemePicker />
+            </li>
+            <li className="border-b"></li>
+            <li>
+              <button
+                type="button"
+                onClick={() => signOut()}
+                className="text-inherit hover:text-red-500 flex gap-2 w-full text-left cursor-pointer"
+              >
+                <IoLogOutOutline /> Log out
+              </button>
             </li>
           </ul>
           <label
