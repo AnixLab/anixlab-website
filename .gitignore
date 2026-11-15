@@ -1,8 +1,11 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # ------------------------------------------------------
 # 📦 Dependencies & Package Managers
 # ------------------------------------------------------
 node_modules/
-.pnpm-store
+.pnpm-store/
+.pnpm
 /.pnp
 .pnp.*
 .yarn/*
@@ -16,6 +19,10 @@ node_modules/
 # ------------------------------------------------------
 coverage/
 test/
+playwright-report/
+playwright-results.json
+test-results/
+blob-report/
 
 # ------------------------------------------------------
 # ⚡ Next.js / Build Output
@@ -29,6 +36,7 @@ dist/
 # 🚀 Production / Deployment
 # ------------------------------------------------------
 .vercel/
+.turbo/
 
 # ------------------------------------------------------
 # ⚙️ Environment Variables
@@ -38,6 +46,8 @@ dist/
 .env.*.local
 .env.local
 !.env.example
+!apps/*/.env.example
+!packages/*/.env.example
 
 # ------------------------------------------------------
 # 🪵 Logs & Debug
@@ -62,6 +72,8 @@ next-env.d.ts
 .idea/
 .vscode/
 *.sw?
+*.swp
+*.swo
 .DS_Store
 Thumbs.db
 
@@ -71,8 +83,3 @@ Thumbs.db
 *.pem
 forIntelliSense.css
 NOTES.md
-
-# ------------------------------------------------------
-# Ai agent
-# ------------------------------------------------------
-.gemini
