@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCodeForTokens, verifyIdToken } from "@/lib/oidc";
-import { sealSession, SESSION_COOKIE_NAME } from "@/auth/server";
+import { SESSION_COOKIE_NAME, SECURE_SESSION_COOKIE_NAME } from "@/auth/server";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -57,25 +57,28 @@ export async function GET(request: NextRequest) {
 
   try {
     const tokens = await exchangeCodeForTokens(code, verifier);
-    const user = await verifyIdToken(tokens.id_token);
-
-    const sealed = await sealSession({
-      user,
-      accessToken: tokens.access_token,
-      expiresAt: Math.floor(Date.now() / 1000) + tokens.expires_in,
-    });
+    await verifyIdToken(tokens.id_token);
 
     const isProd = process.env.NODE_ENV === "production";
     const response = NextResponse.redirect(new URL(returnTo, request.nextUrl.origin));
 
-    // Set 30-day session cookie
-    response.cookies.set(SESSION_COOKIE_NAME, sealed, {
+    // Set 30-day session cookie with Better Auth token
+    response.cookies.set(SESSION_COOKIE_NAME, tokens.access_token, {
       httpOnly: true,
       secure: isProd,
       sameSite: "lax",
       path: "/",
       maxAge: 30 * 24 * 60 * 60,
     });
+    if (isProd) {
+      response.cookies.set(SECURE_SESSION_COOKIE_NAME, tokens.access_token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 30 * 24 * 60 * 60,
+      });
+    }
 
     // Clear one-time PKCE cookie
     response.cookies.delete("anix_pkce");

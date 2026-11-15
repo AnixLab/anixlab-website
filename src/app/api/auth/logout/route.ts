@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { SESSION_COOKIE_NAME } from "@/auth/server";
+import { SESSION_COOKIE_NAME, SECURE_SESSION_COOKIE_NAME } from "@/auth/server";
 
 const ANIXAUTH_URL = (
   process.env.ANIXAUTH_URL ??
@@ -10,6 +10,8 @@ const ANIXAUTH_URL = (
 export function POST() {
   const response = NextResponse.json({ success: true });
   response.cookies.delete(SESSION_COOKIE_NAME);
+  response.cookies.delete(SECURE_SESSION_COOKIE_NAME);
+  response.cookies.delete("anixlab_session");
   return response;
 }
 
@@ -20,5 +22,7 @@ export function GET(request: NextRequest) {
 
   const response = NextResponse.redirect(logoutUrl);
   response.cookies.delete(SESSION_COOKIE_NAME);
+  response.cookies.delete(SECURE_SESSION_COOKIE_NAME);
+  response.cookies.delete("anixlab_session");
   return response;
 }

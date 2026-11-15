@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@anixlab/auth@1.0.0'

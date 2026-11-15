@@ -1,4 +1,4 @@
-import { createRemoteJWKSet, jwtVerify } from "jose";
+import { getSdkSession } from "@/auth/server";
 import type { User } from "@/auth/types";
 
 const ANIXAUTH_URL = (
@@ -103,41 +103,22 @@ export async function exchangeCodeForTokens(
   return (await response.json()) as TokenResponse;
 }
 
-let cachedJWKS: ReturnType<typeof createRemoteJWKSet> | null = null;
-
-function getJwks() {
-  cachedJWKS ??= createRemoteJWKSet(new URL(`${ANIXAUTH_URL}/jwks`), {
-    cooldownDuration: 60000,
-    cacheMaxAge: 3600000,
-    timeoutDuration: 5000,
-  });
-  return cachedJWKS;
-}
-
 export async function verifyIdToken(idToken: string): Promise<User> {
-  const jwks = getJwks();
-  const validIssuers = [ANIXAUTH_URL, `${ANIXAUTH_URL}/api/v1/auth`];
-
-  const { payload } = await jwtVerify(idToken, jwks, {
-    audience: OAUTH_CLIENT_ID,
-    issuer: validIssuers,
+  const session = await getSdkSession({
+    authUrl: ANIXAUTH_URL,
+    token: idToken,
   });
 
-  const email = typeof payload.email === "string" ? payload.email : "";
-  const name =
-    typeof payload.name === "string"
-      ? payload.name
-      : email !== ""
-        ? email
-        : "AnixLab User";
-  const image = typeof payload.picture === "string" ? payload.picture : undefined;
+  if (!session?.user) {
+    throw new Error("Invalid or expired ID token");
+  }
 
   return {
-    id: String(payload.sub),
-    email,
-    name,
-    image,
-    role: typeof payload.role === "string" ? payload.role : "user",
-    emailVerified: Boolean(payload.email_verified),
+    id: session.user.id,
+    email: session.user.email,
+    name: session.user.name ?? session.user.email,
+    image: session.user.image,
+    role: session.user.role ?? "user",
+    emailVerified: session.user.emailVerified,
   };
 }
