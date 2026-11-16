@@ -15,16 +15,16 @@
     "@babel/parser": "^7.29.0",
     "@babel/traverse": "^7.29.0",
     "clsx": "^2.1.1",
-    "next": "^16.1.6",
-    "react": "^19.2.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
     "react-content-loader": "^7.1.2",
     "react-date-picker": "^12.0.1",
-    "react-dom": "^19.2.4",
+    "react-dom": "19.3.1",
     "react-dropzone": "^15.0.0",
     "react-icons": "^5.6.0",
     "react-toastify": "^11.0.5",
     "tailwind-merge": "^3.5.0",
-    "zod": "^4.3.6"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
@@ -34,18 +34,21 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
-    "eslint": "^9.39.4",
+    "eslint": "9.39.5",
     "eslint-config-next": "^16.1.6",
     "globals": "^17.4.0",
-    "tailwindcss": "^4.2.1",
-    "typescript": "^5.9.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
     "typescript-eslint": "^8.57.0"
   },
-  "packageManager": "pnpm@12.10.1",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=26.0.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["sharp", "unrs-resolver"]
+    "onlyBuiltDependencies": [
+      "sharp",
+      "unrs-resolver"
+    ]
   }
 }
