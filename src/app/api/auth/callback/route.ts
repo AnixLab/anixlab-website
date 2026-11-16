@@ -1,16 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCodeForTokens, verifyIdToken } from "@/lib/oidc";
-import { SESSION_COOKIE_NAME, SECURE_SESSION_COOKIE_NAME } from "@/auth/server";
+import { clearAuthCookies, clearPkceCookie, setSessionCookies } from "@/lib/auth-cookies";
 import { sanitizeReturnTo } from "@/lib/returnTo";
-
-const PKCE_COOKIE_NAME = "anix_pkce";
 
 /** Every failure path must consume the one-time PKCE cookie. */
 function errorRedirect(request: NextRequest, reason: string) {
   const response = NextResponse.redirect(
     new URL(`/?auth_error=${encodeURIComponent(reason)}`, request.nextUrl.origin),
   );
-  response.cookies.delete(PKCE_COOKIE_NAME);
+  clearAuthCookies(response);
   return response;
 }
 
@@ -27,7 +25,7 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const state = searchParams.get("state");
 
-  const pkceCookie = request.cookies.get(PKCE_COOKIE_NAME)?.value;
+  const pkceCookie = request.cookies.get("anix_pkce")?.value;
   if (!pkceCookie || !code || !state) {
     console.error("[Auth Callback]: Missing PKCE cookie, code, or state");
     return errorRedirect(request, "Invalid authorization response");
@@ -60,28 +58,11 @@ export async function GET(request: NextRequest) {
     const tokens = await exchangeCodeForTokens(code, verifier);
     await verifyIdToken(tokens.id_token);
 
-    const isProd = process.env.NODE_ENV === "production";
     const response = NextResponse.redirect(new URL(returnTo, request.nextUrl.origin));
 
-    // Set 30-day session cookie with the access token (httpOnly, never serialized).
-    response.cookies.set(SESSION_COOKIE_NAME, tokens.access_token, {
-      httpOnly: true,
-      secure: isProd,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 30 * 24 * 60 * 60,
-    });
-    if (isProd) {
-      response.cookies.set(SECURE_SESSION_COOKIE_NAME, tokens.access_token, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "lax",
-        path: "/",
-        maxAge: 30 * 24 * 60 * 60,
-      });
-    }
-
-    response.cookies.delete(PKCE_COOKIE_NAME);
+    // HttpOnly access token cookie, domain-scoped in production for SSO.
+    setSessionCookies(response, tokens.access_token);
+    clearPkceCookie(response);
 
     return response;
   } catch (err) {

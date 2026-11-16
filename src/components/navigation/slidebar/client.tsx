@@ -35,10 +35,7 @@ export default function SlideBarClient({
       item.label === "Logout"
         ? {
             ...item,
-            onClick: () =>
-              void signOut({
-                fetchOptions: { onSuccess: () => window.location.reload() },
-              }),
+            onClick: () => signOut(),
           }
         : item,
     );

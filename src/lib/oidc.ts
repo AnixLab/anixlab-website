@@ -1,20 +1,23 @@
 import { getSdkSession } from "@/auth/server";
 import type { User } from "@/auth/types";
+import { ECOSYSTEM_URLS, getBaseUrl } from "@/lib/ecosystem";
 
-const ANIXAUTH_URL = (
-  process.env.ANIXAUTH_URL ??
-  process.env.NEXT_PUBLIC_ANIXAUTH_URL ??
-  "https://auth.anixlab.in"
-).replace(/\/$/, "");
-
+const ANIXAUTH_URL = ECOSYSTEM_URLS.auth;
 const OAUTH_CLIENT_ID = process.env.OAUTH_CLIENT_ID ?? "anixlab-website";
 
 export function getRedirectUri(): string {
   if (process.env.OAUTH_REDIRECT_URI) {
     return process.env.OAUTH_REDIRECT_URI;
   }
-  const baseUrl = (process.env.BASE_URL ?? "http://localhost:3020").replace(/\/$/, "");
-  return `${baseUrl}/api/auth/callback`;
+  return `${getBaseUrl()}/api/auth/callback`;
+}
+
+/** IdP end-session endpoint: ending only local cookies leaves SSO alive. */
+export function getEndSessionUrl(postLogoutRedirectUri: string): string {
+  const url = new URL(`${ANIXAUTH_URL}/api/v1/auth/oauth2/end-session`);
+  url.searchParams.set("client_id", OAUTH_CLIENT_ID);
+  url.searchParams.set("post_logout_redirect_uri", postLogoutRedirectUri);
+  return url.toString();
 }
 
 function base64UrlEncode(bytes: Uint8Array): string {

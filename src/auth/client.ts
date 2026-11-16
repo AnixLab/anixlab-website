@@ -69,15 +69,23 @@ export function signUp(returnTo?: string) {
 export function signOut(options?: { fetchOptions?: { onSuccess?: () => void } }) {
   if (typeof window === "undefined") return;
   globalSessionCache = null;
+
   fetch("/api/auth/logout", { method: "POST" })
-    .catch((err) => {
-      console.error("Logout failed:", err);
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const body = (await res.json()) as { endSessionUrl?: string } | null;
+      return body?.endSessionUrl ?? null;
     })
-    .finally(() => {
-      if (options?.fetchOptions?.onSuccess) {
-        options.fetchOptions.onSuccess();
-      } else {
-        window.location.assign(new URL("/", window.location.origin).href);
-      }
+    .catch((err: unknown) => {
+      console.error("Logout failed:", err);
+      return null;
+    })
+    .then((endSessionUrl) => {
+      options?.fetchOptions?.onSuccess?.();
+      // Full-page navigation to the IdP so the central SSO session also ends.
+      window.location.assign(endSessionUrl ?? new URL("/", window.location.origin).href);
+    })
+    .catch(() => {
+      window.location.assign(new URL("/", window.location.origin).href);
     });
 }
