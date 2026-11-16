@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAuthorizationUrl } from "@/lib/oidc";
+import { sanitizeReturnTo } from "@/lib/returnTo";
 
 export async function GET(request: NextRequest) {
-  const returnTo = request.nextUrl.searchParams.get("returnTo") ?? "/";
+  const returnTo = sanitizeReturnTo(request.nextUrl.searchParams.get("returnTo"));
   const { url, state, verifier } = await createAuthorizationUrl(returnTo);
 
   const response = NextResponse.redirect(url);

@@ -1,6 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCodeForTokens, verifyIdToken } from "@/lib/oidc";
 import { SESSION_COOKIE_NAME, SECURE_SESSION_COOKIE_NAME } from "@/auth/server";
+import { sanitizeReturnTo } from "@/lib/returnTo";
+
+const PKCE_COOKIE_NAME = "anix_pkce";
+
+/** Every failure path must consume the one-time PKCE cookie. */
+function errorRedirect(request: NextRequest, reason: string) {
+  const response = NextResponse.redirect(
+    new URL(`/?auth_error=${encodeURIComponent(reason)}`, request.nextUrl.origin),
+  );
+  response.cookies.delete(PKCE_COOKIE_NAME);
+  return response;
+}
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -8,22 +20,17 @@ export async function GET(request: NextRequest) {
   const errorDescription = searchParams.get("error_description");
 
   if (error) {
-    const message = errorDescription ?? error;
-    console.error(`[Auth Callback Error]: ${message}`);
-    return NextResponse.redirect(
-      new URL(`/?auth_error=${encodeURIComponent(message)}`, request.nextUrl.origin),
-    );
+    console.error(`[Auth Callback Error]: ${errorDescription ?? error}`);
+    return errorRedirect(request, errorDescription ?? error);
   }
 
   const code = searchParams.get("code");
   const state = searchParams.get("state");
 
-  const pkceCookie = request.cookies.get("anix_pkce")?.value;
+  const pkceCookie = request.cookies.get(PKCE_COOKIE_NAME)?.value;
   if (!pkceCookie || !code || !state) {
     console.error("[Auth Callback]: Missing PKCE cookie, code, or state");
-    return NextResponse.redirect(
-      new URL("/?auth_error=Invalid+authorization+response", request.nextUrl.origin),
-    );
+    return errorRedirect(request, "Invalid authorization response");
   }
 
   let expectedState = "";
@@ -38,21 +45,15 @@ export async function GET(request: NextRequest) {
     };
     expectedState = parsed.state;
     verifier = parsed.verifier;
-    if (parsed.returnTo?.startsWith("/")) {
-      returnTo = parsed.returnTo;
-    }
+    returnTo = sanitizeReturnTo(parsed.returnTo);
   } catch (err) {
     console.error("[Auth Callback]: Failed to parse PKCE cookie", err);
-    return NextResponse.redirect(
-      new URL("/?auth_error=Corrupted+session+state", request.nextUrl.origin),
-    );
+    return errorRedirect(request, "Corrupted session state");
   }
 
-  if (state !== expectedState) {
-    console.error("[Auth Callback]: State mismatch", { state, expectedState });
-    return NextResponse.redirect(
-      new URL("/?auth_error=Security+state+mismatch", request.nextUrl.origin),
-    );
+  if (!expectedState || !verifier || state !== expectedState) {
+    console.error("[Auth Callback]: State mismatch");
+    return errorRedirect(request, "Security state mismatch");
   }
 
   try {
@@ -62,7 +63,7 @@ export async function GET(request: NextRequest) {
     const isProd = process.env.NODE_ENV === "production";
     const response = NextResponse.redirect(new URL(returnTo, request.nextUrl.origin));
 
-    // Set 30-day session cookie with Better Auth token
+    // Set 30-day session cookie with the access token (httpOnly, never serialized).
     response.cookies.set(SESSION_COOKIE_NAME, tokens.access_token, {
       httpOnly: true,
       secure: isProd,
@@ -80,14 +81,11 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Clear one-time PKCE cookie
-    response.cookies.delete("anix_pkce");
+    response.cookies.delete(PKCE_COOKIE_NAME);
 
     return response;
   } catch (err) {
     console.error("[Auth Callback]: Token exchange/verification failed", err);
-    return NextResponse.redirect(
-      new URL("/?auth_error=Authentication+failed", request.nextUrl.origin),
-    );
+    return errorRedirect(request, "Authentication failed");
   }
 }
