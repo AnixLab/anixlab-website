@@ -24,5 +24,5 @@ anixlab-website/
 ## Data Flow & Operations
 
 1. **Landing & Content**: Rendered via React Server Components (RSC) with zero client JavaScript overhead for static sections.
-2. **Authentication Flow**: Header reads active session from `anixauth.session_token` cookie or prompts user to sign in at `account.anixlab.in`.
+2. **Authentication Flow**: Header reads active session from `anix.session_token` (or `__Secure-anix.session_token`) cookie or prompts user to sign in at `account.anixlab.in`.
 3. **Responsive UI**: Styled using Tailwind CSS v4 with dark/light mode toggle stored in client localStorage.

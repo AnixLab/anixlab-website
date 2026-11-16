@@ -15,7 +15,7 @@ For detailed domain documentation, refer to the modular guides in [.agents/](fil
 
 - **Framework**: Next.js 16 App Router on Port 3020.
 - **Core Purpose**: Showcase AnixLab platforms, provide unified sign-in navigation, and direct users to specialized services.
-- **Authentication**: Managed via `@anixlab/auth@1.0.0` with shared `.anixlab.in` cookie SSO.
+- **Authentication**: Managed via `@anixlab/auth@1.0.0` with shared `.anixlab.in` cookie SSO (`anix.session_token` / `__Secure-anix.session_token`).
 
 ---
 

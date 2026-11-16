@@ -21,7 +21,7 @@
 ### Features & Capabilities
 
 - **🚀 Ecosystem Showcase**: Interactive showcase of AnixLab platforms (AnixAuth, AnixAmp, AniPic, Anix Tool Kit, Accounts).
-- **🔐 Unified SSO**: Built-in authentication powered by `@anixlab/auth@1.0.0` with root domain cookie SSO (`anixauth.session_token`) across `*.anixlab.in`.
+- **🔐 Unified SSO**: Built-in authentication powered by `@anixlab/auth@1.0.0` with root domain cookie SSO (`anix.session_token` / `__Secure-anix.session_token`) across `*.anixlab.in`.
 - **⚡ Modern Performance**: Server Components (RSC), Turbopack compilation, responsive layouts, and smooth animations.
 - **🎨 Theme Customization**: Dynamic dark/light theme switching with stored preferences.
 
@@ -58,9 +58,21 @@ anixlab-website/
 
 Authentication in `anixlab-website` integrates seamlessly with **AnixAuth** (`auth.anixlab.in`):
 
-- **Domain-wide SSO**: Users authenticated in any `.anixlab.in` service automatically stay authenticated here via `anixauth.session_token`.
+- **Domain-wide SSO**: Users authenticated in any `.anixlab.in` service automatically stay authenticated here via `anix.session_token` (and `__Secure-anix.session_token`).
 - **Session Verification**: Uses `getSdkSession()` from `@anixlab/auth/server` for SSR and `useSession()` from `@anixlab/auth/client` for UI navigation items.
 - **OAuth 2.1 PKCE Fallback**: RFC 7636 authorization code flow with PKCE for local development or cross-origin sessions.
+
+### AnixLab Ecosystem Ports & Services Matrix
+
+| Service | Local Dev URL | Staging / Production URL | Role |
+| :--- | :--- | :--- | :--- |
+| **AnixAuth** | `http://localhost:3000` | `https://auth.anixlab.in` | Central Identity Provider (OIDC / Better-Auth) |
+| **AnixLab Account** | `http://localhost:3001` | `https://account.anixlab.in` | User Profile, Security & Account Portal |
+| **AnixLab Admin** | `http://localhost:3002` | `https://admin.anixlab.in` | Unified Ecosystem Administration & RBAC |
+| **Anix Tool Kit** | `http://localhost:3010` | `https://toolkit.anixlab.in` | Developer & Utility Tools |
+| **AnixLab Website** | `http://localhost:3020` | `https://www.anixlab.in` | Corporate Landing Page & Gateway |
+| **AnixAMP** | `http://localhost:3050` | `https://amp.anixlab.in` | High-Fidelity Music Player & Cloud |
+| **AniPic** | `http://localhost:3060` | `https://pic.anixlab.in` | Creative Image & Asset Studio |
 
 ---
 
