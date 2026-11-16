@@ -1,2 +1,5 @@
 minimumReleaseAgeExclude:
   - '@anixlab/auth@1.0.0'
+
+allowBuilds:
+  esbuild: true

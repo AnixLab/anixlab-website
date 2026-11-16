@@ -78,9 +78,10 @@ export async function getSession(req?: NextRequest): Promise<Session | null> {
       emailVerified: sdkSession.user.emailVerified,
     };
 
+    // Tokens stay server-side. Callers of this helper must never serialize
+    // the SDK session object to the browser.
     return {
       user,
-      accessToken: sdkSession.session.token,
       expiresAt,
     };
   } catch {
