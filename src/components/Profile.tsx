@@ -11,6 +11,7 @@ import { IoColorPaletteOutline, IoSettingsOutline, IoLogOutOutline } from "react
 import { CgProfile } from "react-icons/cg";
 import { useSession, signOut } from "@/auth/client";
 import type { AuthSessionClient } from "@/auth/types";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
 
 function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
   const [profilePop, setProfilePop] = useState(false);
@@ -51,7 +52,7 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
             <li className="border-b"></li>
             <li>
               <Link
-                href="https://account.anixlab.in"
+                href={ECOSYSTEM_URLS.account}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-inherit hover:text-theme-450 flex gap-2"

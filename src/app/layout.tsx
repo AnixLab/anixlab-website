@@ -9,16 +9,15 @@ import SlideBar from "@/components/navigation/SlideBar";
 import Providers from "@/providers";
 import DefaultHead from "@/head";
 import type { Metadata } from "next";
+import { getBaseUrl } from "@/lib/ecosystem";
 
 // Load Inter
 const inter = Inter({
   subsets: ["latin"],
   display: "swap", // Best for avoiding layout shift
 });
-const baseUrl = process.env.BASE_URL ?? "http://localhost:3020";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(getBaseUrl()),
 
   title: {
     default: "Anix Lab - Explore Tools, Games, Images and Stunning Visuals",

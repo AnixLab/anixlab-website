@@ -65,3 +65,12 @@ function getBaseUrlFromEnvironment(): string {
 export function getCookieDomain(): string | undefined {
   return process.env.NODE_ENV === "production" ? SSO_COOKIE_DOMAIN : undefined;
 }
+
+/** Hosts permitted by the Next image optimizer (see next.config.ts). */
+export const ALLOWED_IMAGE_HOSTS: readonly string[] = [
+  "lh3.googleusercontent.com",
+  "avatars.githubusercontent.com",
+  "i.imgur.com",
+  new URL(ECOSYSTEM_URLS.toolkit).hostname,
+  new URL(ECOSYSTEM_URLS.pic).hostname,
+];

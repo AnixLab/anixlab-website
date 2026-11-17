@@ -1,13 +1,16 @@
 "use client";
 
 import SlideBarLayout from "@/components/navigation/slidebar/layout";
-import type { MenuItem } from "@/components/navigation/slidebar/types";
+import type { MenuItem, QuickURL } from "@/components/navigation/slidebar/types";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
 
 import { RxImage } from "react-icons/rx";
 import { PiResize } from "react-icons/pi";
 import { IoQrCodeOutline, IoSettingsOutline } from "react-icons/io5";
 import { RiHomeHeartLine, RiQuestionAnswerLine } from "react-icons/ri";
 import { HiOutlineLink } from "react-icons/hi2";
+
+const toolkit = ECOSYSTEM_URLS.toolkit.replace(/\/$/, "");
 
 const menuItem: MenuItem[] = [
   {
@@ -17,34 +20,34 @@ const menuItem: MenuItem[] = [
       {
         label: "Tools Home",
         icon: <RiHomeHeartLine />,
-        url: "https://tools.anixlab.in",
+        url: toolkit,
       },
       {
         label: "Url Shortener",
         icon: <HiOutlineLink />,
-        url: "https://tools.anixlab.in/url-shortener",
+        url: `${toolkit}/url-shortener`,
       },
       {
         label: "QR Code Generator",
         icon: <IoQrCodeOutline />,
-        url: "https://tools.anixlab.in/qr-code-generator",
+        url: `${toolkit}/qr-code-generator`,
       },
       {
         label: "Bulk Image Resizer",
         icon: <PiResize />,
-        url: "https://tools.anixlab.in/bulk-image-resizer",
+        url: `${toolkit}/bulk-image-resizer`,
       },
       {
         label: "Image Upload Tools",
         icon: <RxImage />,
-        url: "https://tools.anixlab.in/image-uploading",
+        url: `${toolkit}/image-uploading`,
       },
     ],
   },
   {
     label: "AniPic",
     icon: <RxImage />,
-    url: "https://anipic.anixlab.in",
+    url: ECOSYSTEM_URLS.pic,
     hr: true,
   },
   {
@@ -54,6 +57,6 @@ const menuItem: MenuItem[] = [
   },
 ];
 
-export default function SlideBar() {
-  return <SlideBarLayout menuItem={menuItem} />;
+export default function SlideBar({ quickURLs = [] }: { quickURLs?: QuickURL[] }) {
+  return <SlideBarLayout menuItem={menuItem} quickURLs={quickURLs} />;
 }

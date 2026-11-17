@@ -3,6 +3,7 @@ import { CardButton } from "@/components/ui/Button";
 import { Paragraph } from "@/components/ui/Paragraph";
 import Section, { CardSection } from "@/components/ui/Section";
 import { getURLPreview } from "@/utils/getURLPreview";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
 
 export const metadata = {
   title: "Anix Lab - Explore Tools, Anime, Games, and More",
@@ -13,7 +14,7 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const urls = ["https://tools.anixlab.in", "https://anipic.anixlab.in"];
+  const urls = [ECOSYSTEM_URLS.toolkit, ECOSYSTEM_URLS.pic];
 
   let drops: Awaited<ReturnType<typeof getURLPreview>>[] = [];
 
