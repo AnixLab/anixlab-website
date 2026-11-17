@@ -12,6 +12,7 @@ import { CgProfile } from "react-icons/cg";
 import { useSession, signOut } from "@/auth/client";
 import type { AuthSessionClient } from "@/auth/types";
 import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
+import { isAllowedImageUrl } from "@/lib/image-url";
 
 function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
   const [profilePop, setProfilePop] = useState(false);
@@ -32,12 +33,11 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
           <ul className="flex flex-col gap-2 *:flex *:items-center *:gap-2">
             <li>
               <Image
-                src={user.image ?? "https://i.ibb.co/1JGDTytY/default-Profile-Pic.webp"}
+                src={user.image && isAllowedImageUrl(user.image) ? user.image : "/assets/logo.png"}
                 width={30}
                 height={30}
                 className="rounded-full"
                 alt={user.name ?? "Profile Pic"}
-                unoptimized
               />
               <div className="flex flex-col">
                 <span className="font-bold">

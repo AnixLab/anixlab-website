@@ -9,6 +9,7 @@ import type {
 } from "react";
 import Image from "next/image";
 import type { LinkProps } from "next/link";
+import { isAllowedImageUrl } from "@/lib/image-url";
 
 interface CommonProps {
   loading?: boolean;
@@ -159,7 +160,7 @@ export function CardButton({
           )}
         >
           <Image
-            src={image.toString()}
+            src={isAllowedImageUrl(image) ? image.toString() : "/assets/logo.png"}
             alt={title || "Feature Image"}
             width={imageWidth ?? 96}
             height={imageHeight ?? 96}

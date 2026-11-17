@@ -16,13 +16,8 @@ export const metadata = {
 export default async function Home() {
   const urls = [ECOSYSTEM_URLS.toolkit, ECOSYSTEM_URLS.pic];
 
-  let drops: Awaited<ReturnType<typeof getURLPreview>>[] = [];
-
-  try {
-    drops = await Promise.all(urls.map(getURLPreview));
-  } catch (error) {
-    console.error("Error fetching URL previews:", error);
-  }
+  // getURLPreview always resolves: timeouts and upstream errors use static cards.
+  const drops = await Promise.all(urls.map(getURLPreview));
 
   return (
     <>
