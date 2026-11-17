@@ -4,14 +4,14 @@ import { Paragraph } from "@/components/ui/Paragraph";
 import Section, { CardSection } from "@/components/ui/Section";
 import { getURLPreview } from "@/utils/getURLPreview";
 import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Anix Lab - Explore Tools, Anime, Games, and More",
   description:
     "Anix Lab (formerly Anix7) is your all-in-one digital hub for smart tools, anime content, wallpapers, and mini games. Explore, create, and enjoy in one place.",
-  alternates: { canonical: "/" },
-  addToSitemap: true,
-};
+  path: "/",
+});
 
 export default async function Home() {
   const urls = [ECOSYSTEM_URLS.toolkit, ECOSYSTEM_URLS.pic];
