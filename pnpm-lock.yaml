@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@anixlab/auth':
-        specifier: ^1.0.0
-        version: 1.0.0(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0))
+        specifier: 1.0.4
+        version: 1.0.4(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0))
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -259,8 +259,8 @@ packages:
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
 
-  '@anixlab/auth@1.0.0':
-    resolution: {integrity: sha512-1c+vx17hG358Ol9GsIWAAvvpJdHzoniCtPEfhePhDONxBjRvjNBLcB/ZBYWv7flzjWWsTHY+KZlh9CWcb0TwJw==, tarball: https://npm.pkg.github.com/download/@anixlab/auth/1.0.0/cbad12959082f49f1ba85b7f7df402c355ec4ae0}
+  '@anixlab/auth@1.0.4':
+    resolution: {integrity: sha512-RXxoVAHTOvglXAiks6YHbtVsZobay8LJZW+brh8ukELU68uIzI+KcWBChnHrrY838YcyRnnpiCJE2mhtRw8hCA==, tarball: https://npm.pkg.github.com/download/@anixlab/auth/1.0.4/0216fd3f0bb97936f56af71f716673e7ab837b6f}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -2912,7 +2912,7 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@anixlab/auth@1.0.0(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0))':
+  '@anixlab/auth@1.0.4(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0))':
     dependencies:
       better-auth: 1.7.27(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@24.19.2)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@3.2.7(@types/node@24.19.2)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@7.2.0))
       jose: 6.2.18
