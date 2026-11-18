@@ -1,6 +1,7 @@
-export default function ThemeHead() {
+export default function ThemeHead({ nonce }: { nonce?: string }) {
   return (
     <script
+      nonce={nonce}
       dangerouslySetInnerHTML={{
         __html: `
         (function () {
