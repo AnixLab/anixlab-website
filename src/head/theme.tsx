@@ -26,10 +26,10 @@ export default function ThemeHead() {
                 '; max-age=' +
                 60 * 60 * 24 * 365 * 2;
 
-              var domain = location.hostname.split('.').slice(-2).join('.');
+              var isEcosystemHost = /(^|\\.)anixlab\\.in$/.test(location.hostname);
+              var domain = isEcosystemHost ? '.anixlab.in' : '';
 
-              document.cookie =
-                baseCookie + (isLocalhost ? '' : '; domain=' + domain);
+              document.cookie = baseCookie + (domain ? '; domain=' + domain : '');
             }
 
             var mode = getCookie("themeMode");
@@ -49,6 +49,10 @@ export default function ThemeHead() {
               localStorage.setItem("themeMode", mode);
               if (colorClass) localStorage.setItem("themeColor", colorClass);
             }
+
+            // Whitelist cookie-derived values before touching the DOM.
+            if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = null;
+            if (colorClass && !/^theme(10|[0-9])$/.test(colorClass)) colorClass = null;
 
             // Default to system
             if (!mode) {

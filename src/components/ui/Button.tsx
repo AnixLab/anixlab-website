@@ -27,7 +27,7 @@ type ButtonAsLabel = { as?: "label" } & CommonProps & LabelHTMLAttributes<HTMLLa
 export type ButtonProps = ButtonAsButton | ButtonAsAnchor | ButtonAsLabel;
 
 export const baseClass =
-  "inline-flex justify-center items-center m-2 py-2.5 px-4 font-bold outline-0 border-0 rounded-md overflow-hidden max-w-xs cursor-pointer transition-all duration-500 bg-theme-450 select-none min-h-8";
+  "inline-flex justify-center items-center m-2 py-2.5 px-4 font-bold outline-hidden border-0 rounded-md max-w-xs cursor-pointer transition-all duration-500 bg-theme-450 text-neutral-900 select-none min-h-8 focus-visible:ring-2 focus-visible:ring-theme-450 focus-visible:ring-offset-2";
 const activeClass = "hover:shadow-[inset_3px_3px_10px,inset_-3px_-3px_10px] hover:shadow-theme-600";
 const disabledClass = "cursor-not-allowed opacity-75";
 

@@ -60,13 +60,19 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
                 <IoSettingsOutline /> Manage Account
               </Link>
             </li>
-            <li
-              onClick={() => setThemePop(!themePop)}
-              className="hover:text-theme-450 cursor-pointer"
-            >
-              <IoColorPaletteOutline /> Change Theme
+            <li>
+              <button
+                type="button"
+                aria-expanded={themePop}
+                aria-controls="profile-theme-picker"
+                onClick={() => setThemePop((open) => !open)}
+                className="text-inherit hover:text-theme-450 flex gap-2 w-full text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-theme-450"
+              >
+                <IoColorPaletteOutline /> Change Theme
+              </button>
             </li>
             <li
+              id="profile-theme-picker"
               className={twMerge(
                 "flex-col space-y-2 text-center max-h-0 overflow-hidden transition-all",
                 themePop && "max-h-screen",
@@ -85,8 +91,10 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
               </button>
             </li>
           </ul>
-          <label
-            className="fixed -z-10 top-0 left-0 right-0 bottom-0"
+          <button
+            type="button"
+            aria-label="Close profile menu"
+            className="fixed -z-10 top-0 left-0 right-0 bottom-0 cursor-default"
             onClick={() => {
               setProfilePop(false);
               setThemePop(false);

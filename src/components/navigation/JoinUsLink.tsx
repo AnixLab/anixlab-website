@@ -15,7 +15,7 @@ export default function JoinUsLink() {
   return (
     <a
       href={`/api/auth/login?returnTo=${encodeURIComponent(returnTo)}`}
-      className={twMerge(baseClass, "rounded-full text-white")}
+      className={twMerge(baseClass, "rounded-full")}
     >
       Join Us
     </a>
