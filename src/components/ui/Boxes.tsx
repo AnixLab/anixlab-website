@@ -1,6 +1,7 @@
 "use client";
 
-import React, { startTransition, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import type React from "react";
 import { twMerge } from "tailwind-merge";
 import { Button } from "./Button";
 import { cn } from "@/utils/cn";
