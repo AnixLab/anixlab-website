@@ -10,8 +10,7 @@ function newNonce(): string {
 }
 
 function contentSecurityPolicy(nonce: string): string {
-  const sources = [
-    "'self'",
+  const origins = [
     new URL(ECOSYSTEM_URLS.auth).origin,
     new URL(ECOSYSTEM_URLS.toolkit).origin,
     new URL(ECOSYSTEM_URLS.pic).origin,
@@ -20,10 +19,13 @@ function contentSecurityPolicy(nonce: string): string {
   return [
     "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
+    "script-src-attr 'none'",
     `style-src 'self' 'nonce-${nonce}'`,
-    `img-src 'self' data: blob: ${sources.join(" ")}`,
+    // React components use inline style attributes (toasts, swatch colors).
+    "style-src-attr 'unsafe-inline'",
+    `img-src 'self' data: blob: ${origins.join(" ")}`,
     `font-src 'self' data:`,
-    `connect-src 'self' ${sources.join(" ")}`,
+    `connect-src 'self' ${origins.join(" ")}`,
     "form-action 'self'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
