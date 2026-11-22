@@ -1,3 +1,5 @@
+import { MdBuild, MdEmail, MdHandshake } from "react-icons/md";
+import InlineIcon from "@/components/ui/InlineIcon";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -30,7 +32,9 @@ export default function ContactUs() {
 
       <hr className="my-4" />
 
-      <h3 className="mt-2 mb-1">📧 General Inquiries</h3>
+      <h3 className="mt-2 mb-1">
+        <InlineIcon icon={MdEmail} /> General Inquiries
+      </h3>
       <p className="ml-1">
         <strong>Email:</strong>{" "}
         <a rel="noopener" href="mailto:contact@anixlab.in">
@@ -38,7 +42,9 @@ export default function ContactUs() {
         </a>
       </p>
 
-      <h3 className="mt-4 mb-1">🛠️ Support</h3>
+      <h3 className="mt-4 mb-1">
+        <InlineIcon icon={MdBuild} /> Support
+      </h3>
       <p className="ml-1">
         For assistance with tools, features, or account-related issues:
         <br />
@@ -48,7 +54,9 @@ export default function ContactUs() {
         </a>
       </p>
 
-      <h3 className="mt-4 mb-1">🤝 Collaborations & Partnerships</h3>
+      <h3 className="mt-4 mb-1">
+        <InlineIcon icon={MdHandshake} /> Collaborations & Partnerships
+      </h3>
       <p className="ml-1">
         Interested in working with <strong>Anix Lab</strong>? Send your proposal to:
         <br />

@@ -1,4 +1,18 @@
+import { FaXTwitter } from "react-icons/fa6";
+import {
+  MdBuild,
+  MdChat,
+  MdEmail,
+  MdLock,
+  MdOutlineBuild,
+  MdPhotoLibrary,
+  MdPublic,
+  MdRocketLaunch,
+  MdSportsEsports,
+} from "react-icons/md";
+import { PiTelegramLogo } from "react-icons/pi";
 import Hr from "@/components/ui/Hr";
+import InlineIcon from "@/components/ui/InlineIcon";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -35,7 +49,7 @@ export default function AboutUs() {
       <Hr />
 
       <h2>
-        🌐 <strong>Our Vision</strong>
+        <InlineIcon icon={MdPublic} /> <strong>Our Vision</strong>
       </h2>
       <p className="my-1 ml-1">
         To create a unified platform that empowers users with useful, fun, and intelligent digital
@@ -44,11 +58,11 @@ export default function AboutUs() {
       <Hr />
 
       <h2>
-        🛠️ <strong>What We Offer</strong>
+        <InlineIcon icon={MdBuild} /> <strong>What We Offer</strong>
       </h2>
 
       <h4>
-        🔧 <strong>Anix Lab Tools</strong>
+        <InlineIcon icon={MdOutlineBuild} /> <strong>Anix Lab Tools</strong>
       </h4>
       <p className="my-1 ml-1">
         A suite of powerful and privacy-focused online utilities — including:
@@ -65,7 +79,7 @@ export default function AboutUs() {
       </ul>
 
       <h4>
-        🕹️ <strong>Anix Play (Coming soon)</strong>
+        <InlineIcon icon={MdSportsEsports} /> <strong>Anix Play (Coming soon)</strong>
       </h4>
       <p className="my-1 ml-1">
         Fun, lightweight, browser-based games for instant entertainment — no installation required.
@@ -80,7 +94,7 @@ export default function AboutUs() {
       </p> */}
 
       <h4>
-        🖼️ <strong>AniPic by Anix Lab</strong>
+        <InlineIcon icon={MdPhotoLibrary} /> <strong>AniPic by Anix Lab</strong>
       </h4>
       <p className="my-1 ml-1">
         A curated gallery of <strong>high-resolution anime images and wallpapers</strong>, including
@@ -104,7 +118,7 @@ export default function AboutUs() {
       <Hr />
 
       <h2>
-        🔒 <strong>Our Core Values</strong>
+        <InlineIcon icon={MdLock} /> <strong>Our Core Values</strong>
       </h2>
       <ul className="list-disc ml-5 pl-5 space-y-2">
         <li>
@@ -127,7 +141,7 @@ export default function AboutUs() {
       <Hr />
 
       <h2>
-        🚀 <strong>Why Choose Anix Lab?</strong>
+        <InlineIcon icon={MdRocketLaunch} /> <strong>Why Choose Anix Lab?</strong>
       </h2>
       <ul className="list-disc ml-5 pl-5 space-y-2">
         <li>No login required for most tools</li>
@@ -140,22 +154,24 @@ export default function AboutUs() {
       <Hr />
 
       <h2>
-        💬 <strong>Stay Connected</strong>
+        <InlineIcon icon={MdChat} /> <strong>Stay Connected</strong>
       </h2>
       <p className="my-1 ml-1">
         Got suggestions, bug reports, or collaboration ideas? We&apos;d love to hear from you.
       </p>
       <p className="my-1 ml-1">
-        📩 <strong>Email</strong>: <a href="mailto:contact@anixlab.in">contact@anixlab.in</a>
+        <InlineIcon icon={MdEmail} /> <strong>Email</strong>:{" "}
+        <a href="mailto:contact@anixlab.in">contact@anixlab.in</a>
       </p>
       <p className="my-1 ml-1">
-        🌐 <strong>Website</strong>: <Link href="/">www.anixlab.in</Link>
+        <InlineIcon icon={MdPublic} /> <strong>Website</strong>:{" "}
+        <Link href="/">www.anixlab.in</Link>
       </p>
       <p className="my-1 ml-1">
-        🔗 <strong>Telegram</strong>: Coming soon
+        <InlineIcon icon={PiTelegramLogo} /> <strong>Telegram</strong>: Coming soon
       </p>
       <p className="my-1 ml-1">
-        🐦 <strong>Twitter / X</strong>: Coming soon
+        <InlineIcon icon={FaXTwitter} /> <strong>Twitter / X</strong>: Coming soon
       </p>
     </>
   );

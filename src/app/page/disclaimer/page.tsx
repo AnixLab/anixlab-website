@@ -1,4 +1,6 @@
+import { MdEmail, MdPublic } from "react-icons/md";
 import Hr from "@/components/ui/Hr";
+import InlineIcon from "@/components/ui/InlineIcon";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -153,10 +155,12 @@ export default function Disclaimer() {
       </h2>
       <p className="my-1 ml-1">For questions or concerns regarding this Disclaimer:</p>
       <p className="my-1 ml-1">
-        📧 <strong>Email:</strong> <a href="mailto:legal@anixlab.in">legal@anixlab.in</a>
+        <InlineIcon icon={MdEmail} /> <strong>Email:</strong>{" "}
+        <a href="mailto:legal@anixlab.in">legal@anixlab.in</a>
       </p>
       <p className="my-1 ml-1">
-        🌐 <strong>Website:</strong> <Link href="/">www.anixlab.in</Link>
+        <InlineIcon icon={MdPublic} /> <strong>Website:</strong>{" "}
+        <Link href="/">www.anixlab.in</Link>
       </p>
     </>
   );

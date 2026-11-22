@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import { FaHeart } from "react-icons/fa6";
 import Hr from "@/components/ui/Hr";
+import InlineIcon from "@/components/ui/InlineIcon";
 import Section from "@/components/ui/Section";
 
 // Updated importantLinks constant with multiple categories
@@ -64,7 +66,10 @@ export default function Footer() {
       <Section className="text-center border border-gray-200/50 dark:border-neutral-600/60">
         {/* <!-- About --> */}
         <div>
-          <div className="text-gray-500 dark:text-gray-200">Made with ❤️ by</div>
+          <div className="text-gray-500 dark:text-gray-200">
+            Made with{" "}
+            <InlineIcon icon={FaHeart} label="love" className="text-red-500" /> by
+          </div>
           <Image
             className="w-1/3 max-w-60 aspect-square mt-2 mb-1 mx-auto rounded-2xl"
             src="/assets/logo.svg"

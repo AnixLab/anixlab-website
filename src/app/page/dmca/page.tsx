@@ -1,4 +1,14 @@
+import {
+  MdBalance,
+  MdContactMail,
+  MdEditNote,
+  MdEmail,
+  MdPublic,
+  MdSend,
+  MdSync,
+} from "react-icons/md";
 import Hr from "@/components/ui/Hr";
+import InlineIcon from "@/components/ui/InlineIcon";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/metadata";
 
@@ -40,7 +50,7 @@ export default function DMCA() {
       <Hr />
 
       <h2>
-        📩 <strong>Submitting a DMCA Takedown Notice</strong>
+        <InlineIcon icon={MdSend} /> <strong>Submitting a DMCA Takedown Notice</strong>
       </h2>
 
       <p className="my-1 ml-1">
@@ -110,7 +120,7 @@ export default function DMCA() {
       <Hr />
 
       <h2>
-        🔄 <strong>Counter-Notification</strong>
+        <InlineIcon icon={MdSync} /> <strong>Counter-Notification</strong>
       </h2>
 
       <p className="my-1 ml-1">
@@ -161,7 +171,7 @@ export default function DMCA() {
       <Hr />
 
       <h2>
-        ⚖️ <strong>Repeat Infringer Policy</strong>
+        <InlineIcon icon={MdBalance} /> <strong>Repeat Infringer Policy</strong>
       </h2>
       <p className="my-1 ml-1">
         Users who repeatedly violate copyright laws may have their access permanently restricted or
@@ -171,7 +181,7 @@ export default function DMCA() {
       <Hr />
 
       <h2>
-        📝 <strong>Good Faith Notice</strong>
+        <InlineIcon icon={MdEditNote} /> <strong>Good Faith Notice</strong>
       </h2>
       <p className="my-1 ml-1">
         Submitting false or misleading DMCA claims or counter-notices may result in legal
@@ -181,14 +191,16 @@ export default function DMCA() {
       <Hr />
 
       <h2>
-        📬 <strong>Contact Us</strong>
+        <InlineIcon icon={MdContactMail} /> <strong>Contact Us</strong>
       </h2>
       <p className="my-1 ml-1">For any DMCA-related queries:</p>
       <p className="my-1 ml-1">
-        📧 <strong>Email:</strong> <a href="mailto:dmca@anixlab.in">dmca@anixlab.in</a>
+        <InlineIcon icon={MdEmail} /> <strong>Email:</strong>{" "}
+        <a href="mailto:dmca@anixlab.in">dmca@anixlab.in</a>
       </p>
       <p className="my-1 ml-1">
-        🌐 <strong>Website:</strong> <Link href="/">www.anixlab.in</Link>
+        <InlineIcon icon={MdPublic} /> <strong>Website:</strong>{" "}
+        <Link href="/">www.anixlab.in</Link>
       </p>
     </>
   );
