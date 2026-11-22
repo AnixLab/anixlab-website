@@ -31,23 +31,22 @@ export async function GET(request: NextRequest) {
     return errorRedirect(request, "Invalid authorization response");
   }
 
-  let expectedState = "";
-  let verifier = "";
-  let returnTo = "/";
+  let parsed: {
+    state: string;
+    verifier: string;
+    returnTo?: string;
+  };
 
   try {
-    const parsed = JSON.parse(pkceCookie) as {
-      state: string;
-      verifier: string;
-      returnTo?: string;
-    };
-    expectedState = parsed.state;
-    verifier = parsed.verifier;
-    returnTo = sanitizeReturnTo(parsed.returnTo);
+    parsed = JSON.parse(pkceCookie) as typeof parsed;
   } catch (err) {
     console.error("[Auth Callback]: Failed to parse PKCE cookie", err);
     return errorRedirect(request, "Corrupted session state");
   }
+
+  const expectedState = parsed.state;
+  const verifier = parsed.verifier;
+  const returnTo = sanitizeReturnTo(parsed.returnTo);
 
   if (!expectedState || !verifier || state !== expectedState) {
     console.error("[Auth Callback]: State mismatch");
