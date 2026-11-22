@@ -1,0 +1,94 @@
+name: Deploy AnixLab Website (Production)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: anixlab-website-production
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  deploy:
+    name: Production Deployment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Skip if commit is no longer HEAD of main
+        id: staleness
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          latest=$(gh api "repos/${{ github.repository }}/git/ref/heads/main"             --jq '.object.sha' 2>/dev/null || echo "unknown")
+          echo "This SHA : ${{ github.sha }}"
+          echo "Latest   : $latest"
+          if [ "$latest" = "unknown" ]; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+            echo "WARNING: Could not determine latest SHA — proceeding conservatively."
+          elif [ "${{ github.sha }}" != "$latest" ]; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "Skipping deployment: a newer commit ($latest) supersedes this SHA."
+          else
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+            echo "Commit is still HEAD of main — proceeding with deployment."
+          fi
+
+      - name: Setup pnpm
+        if: steps.staleness.outputs.stale != 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
+      - name: Setup Node.js
+        if: steps.staleness.outputs.stale != 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@anixlab"
+
+      - name: Install dependencies
+        if: steps.staleness.outputs.stale != 'true'
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run code quality checks
+        if: steps.staleness.outputs.stale != 'true'
+        run: |
+          pnpm run lint
+          pnpm run typecheck
+          pnpm run test
+
+      - name: Install Vercel CLI
+        if: steps.staleness.outputs.stale != 'true'
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel production configuration
+        if: steps.staleness.outputs.stale != 'true'
+        run: vercel pull --yes --environment=production
+
+      - name: Build production deployment
+        if: steps.staleness.outputs.stale != 'true'
+        run: vercel build --prod
+
+      - name: Deploy to production
+        if: steps.staleness.outputs.stale != 'true'
+        run: vercel deploy --prebuilt --prod
