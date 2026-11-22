@@ -1,10 +1,12 @@
 import Hr from "@/components/ui/Hr";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "DMCA",
   description:
     "Review the DMCA Policy of Anix Lab (formerly Anix7). Learn how to submit copyright infringement claims, takedown notices, and counter-notifications.",
+  path: "/page/dmca",
   keywords: [
     "Anix Lab DMCA",
     "Anix Lab copyright policy",
@@ -15,9 +17,7 @@ export const metadata = {
     "intellectual property",
     "content removal policy",
   ],
-  alternates: { canonical: "/page/dmca" },
-  addToSitemap: true,
-};
+});
 
 export default function DMCA() {
   return (

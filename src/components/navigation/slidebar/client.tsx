@@ -19,7 +19,7 @@ export default function SlideBarClient({
   mergedMenu: MenuItem[];
   finalQuickURLs: QuickURL[];
 }) {
-  const { data: session } = useSession();
+  const { data: session, isPending } = useSession();
   const checkboxRef = useRef<HTMLInputElement | null>(null);
   const pathname = usePathname();
   const [showSideBar, setShowSideBar] = useState(false);
@@ -30,15 +30,15 @@ export default function SlideBarClient({
       : mergedMenu;
 
   const filteredMenu = updatedMenu
-    .filter((item) => (session != null ? !item.showOnLoggedOut : !item.showOnLoggedIn))
+    .filter((item) => {
+      if (isPending) return !item.showOnLoggedIn && !item.showOnLoggedOut;
+      return session != null ? !item.showOnLoggedOut : !item.showOnLoggedIn;
+    })
     .map((item) =>
       item.label === "Logout"
         ? {
             ...item,
-            onClick: () =>
-              void signOut({
-                fetchOptions: { onSuccess: () => window.location.reload() },
-              }),
+            onClick: () => signOut(),
           }
         : item,
     );

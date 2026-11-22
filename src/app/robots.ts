@@ -1,11 +1,9 @@
-export default function robots() {
+import type { MetadataRoute } from "next";
+import { getBaseUrl } from "@/lib/ecosystem";
+
+export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*", // applies to all bots
-        allow: "/",
-      },
-    ],
-    sitemap: `${process.env.BASE_URL}/sitemap.xml`,
+    rules: [{ userAgent: "*", allow: "/" }],
+    sitemap: `${getBaseUrl()}/sitemap.xml`,
   };
 }

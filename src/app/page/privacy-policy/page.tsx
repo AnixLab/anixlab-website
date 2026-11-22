@@ -1,10 +1,12 @@
 import Hr from "@/components/ui/Hr";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
     "Learn how Anix Lab (formerly Anix7) collects, uses, stores, and protects your data. Your privacy is important to us.",
+  path: "/page/privacy-policy",
   keywords: [
     "Anix Lab privacy policy",
     "Anix Lab data protection",
@@ -17,9 +19,7 @@ export const metadata = {
     "personal information",
     "Anix Lab (formerly Anix7)",
   ],
-  alternates: { canonical: "/page/privacy-policy" },
-  addToSitemap: true,
-};
+});
 
 export default function PrivacyPolicy() {
   return (

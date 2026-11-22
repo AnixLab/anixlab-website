@@ -11,6 +11,8 @@ import { IoColorPaletteOutline, IoSettingsOutline, IoLogOutOutline } from "react
 import { CgProfile } from "react-icons/cg";
 import { useSession, signOut } from "@/auth/client";
 import type { AuthSessionClient } from "@/auth/types";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
+import { isAllowedImageUrl } from "@/lib/image-url";
 
 function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
   const [profilePop, setProfilePop] = useState(false);
@@ -31,12 +33,11 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
           <ul className="flex flex-col gap-2 *:flex *:items-center *:gap-2">
             <li>
               <Image
-                src={user.image ?? "https://i.ibb.co/1JGDTytY/default-Profile-Pic.webp"}
+                src={user.image && isAllowedImageUrl(user.image) ? user.image : "/assets/logo.png"}
                 width={30}
                 height={30}
                 className="rounded-full"
                 alt={user.name ?? "Profile Pic"}
-                unoptimized
               />
               <div className="flex flex-col">
                 <span className="font-bold">
@@ -51,7 +52,7 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
             <li className="border-b"></li>
             <li>
               <Link
-                href="https://account.anixlab.in"
+                href={ECOSYSTEM_URLS.account}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-inherit hover:text-theme-450 flex gap-2"
@@ -59,13 +60,19 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
                 <IoSettingsOutline /> Manage Account
               </Link>
             </li>
-            <li
-              onClick={() => setThemePop(!themePop)}
-              className="hover:text-theme-450 cursor-pointer"
-            >
-              <IoColorPaletteOutline /> Change Theme
+            <li>
+              <button
+                type="button"
+                aria-expanded={themePop}
+                aria-controls="profile-theme-picker"
+                onClick={() => setThemePop((open) => !open)}
+                className="text-inherit hover:text-theme-450 flex gap-2 w-full text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-theme-450"
+              >
+                <IoColorPaletteOutline /> Change Theme
+              </button>
             </li>
             <li
+              id="profile-theme-picker"
               className={twMerge(
                 "flex-col space-y-2 text-center max-h-0 overflow-hidden transition-all",
                 themePop && "max-h-screen",
@@ -84,8 +91,10 @@ function ProfilePopups({ user }: { user: AuthSessionClient["user"] }) {
               </button>
             </li>
           </ul>
-          <label
-            className="fixed -z-10 top-0 left-0 right-0 bottom-0"
+          <button
+            type="button"
+            aria-label="Close profile menu"
+            className="fixed -z-10 top-0 left-0 right-0 bottom-0 cursor-default"
             onClick={() => {
               setProfilePop(false);
               setThemePop(false);

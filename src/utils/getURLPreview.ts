@@ -1,5 +1,8 @@
 import z from "zod";
 
+const REVALIDATE_SECONDS = 60 * 60; // 1 hour
+const REQUEST_TIMEOUT_MS = 4_000;
+
 const previewSchema = z.object({
   status: z.string(),
   data: z.object({
@@ -11,7 +14,7 @@ const previewSchema = z.object({
     author: z.string().nullable().optional(),
     image: z
       .object({
-        url: z.string(),
+        url: z.url(),
         height: z.number(),
         width: z.number(),
       })
@@ -20,7 +23,7 @@ const previewSchema = z.object({
     date: z.string().nullable().optional(),
     logo: z
       .object({
-        url: z.string(),
+        url: z.url(),
         height: z.number(),
         width: z.number(),
       })
@@ -30,28 +33,52 @@ const previewSchema = z.object({
   statusCode: z.number(),
 });
 
-export async function getURLPreview(url: string): Promise<z.infer<typeof previewSchema>> {
-  const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`);
-  const data = (await res.json()) as unknown;
-  const parsedData = previewSchema.safeParse(data);
-  if (!parsedData.success) {
-    console.error("Invalid URL preview data:", parsedData.error);
-    throw new Error("Invalid URL preview data");
+export type URLPreview = z.infer<typeof previewSchema>;
+
+/** Static card data used when Microlink is slow, rate-limited or malformed. */
+export function fallbackPreview(url: string): URLPreview {
+  let host = "Anix Lab";
+  try {
+    host = new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    // Keep the generic label for an unusable URL.
   }
 
-  return previewSchema.parse({
-    status: parsedData.data.status,
+  return {
+    status: "fallback",
+    statusCode: 200,
     data: {
-      title: parsedData.data.data.title,
-      description: parsedData.data.data.description,
-      url: parsedData.data.data.url,
-      publisher: parsedData.data.data.publisher,
-      lang: parsedData.data.data.lang,
-      author: parsedData.data.data.author,
-      image: parsedData.data.data.image,
-      date: parsedData.data.data.date,
-      logo: parsedData.data.data.logo,
+      title: host,
+      description: `Explore ${host} — part of the Anix Lab ecosystem.`,
+      url,
+      image: null,
+      logo: null,
     },
-    statusCode: parsedData.data.statusCode,
-  });
+  };
+}
+
+export async function getURLPreview(url: string): Promise<URLPreview> {
+  try {
+    const res = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(url)}`, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+
+    if (!res.ok) {
+      console.warn(`[URL preview] upstream returned ${res.status}`);
+      return fallbackPreview(url);
+    }
+
+    const parsed = previewSchema.safeParse(await res.json());
+    if (!parsed.success) {
+      console.warn("[URL preview] unexpected payload shape");
+      return fallbackPreview(url);
+    }
+
+    return parsed.data;
+  } catch (error) {
+    console.warn("[URL preview] fetch failed", error instanceof Error ? error.message : "unknown");
+    return fallbackPreview(url);
+  }
 }

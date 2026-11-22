@@ -71,6 +71,8 @@
   --color-theme-300: color-mix(in oklch, var(--themeC) 48%, white);
   --color-theme-350: color-mix(in oklch, var(--themeC) 59%, white);
   --color-theme-400: color-mix(in oklch, var(--themeC) 72%, white);
+  /* 86% white keeps this surface light in both modes; use neutral-900 text
+     on it so every palette meets WCAG AA (>= 4.5:1). */
   --color-theme-450: color-mix(in oklch, var(--themeC) 86%, white);
 
   /* BASE */

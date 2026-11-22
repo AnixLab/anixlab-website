@@ -1,8 +1,9 @@
 // components/Navbar.js
 
-import { Button, IconButton } from "../ui/Button";
+import { IconButton } from "../ui/Button";
 import { IfLoggedIn, IfLoggedOut } from "../../auth/LoggedInWrapper";
 import Profile from "../Profile";
+import JoinUsLink from "./JoinUsLink";
 import Link from "next/link";
 
 type MoreIconType =
@@ -89,11 +90,7 @@ export default function Navbar({ appName = "Anix Lab", appSubName = "", moreIcon
               </IfLoggedIn>
               <IfLoggedOut>
                 <li>
-                  <Link href="/api/auth/login">
-                    <Button className="rounded-full">
-                      Join Us
-                    </Button>
-                  </Link>
+                  <JoinUsLink />
                 </li>
               </IfLoggedOut>
             </ul>

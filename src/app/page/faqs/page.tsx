@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Frequently Asked Questions (FAQs)",
   description:
     "Get quick answers to common questions about Anix Lab (formerly Anix7). Learn about features, tools, support, and usage policies.",
+  path: "/page/faqs",
   keywords: [
     "Anix Lab FAQ",
     "Anix Lab questions",
@@ -17,9 +19,7 @@ export const metadata = {
     "Frequently asked questions",
     "Anix Lab (formerly Anix7)",
   ],
-  alternates: { canonical: "/page/faqs" },
-  addToSitemap: true,
-};
+});
 
 interface Faq {
   question: string;

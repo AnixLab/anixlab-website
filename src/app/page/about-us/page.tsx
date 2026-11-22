@@ -1,10 +1,12 @@
 import Hr from "@/components/ui/Hr";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "About Us",
   description:
     "Learn about Anix Lab (formerly Anix7) — a modern multi-platform digital ecosystem offering tools, apps, wallpapers, games, and more.",
+  path: "/page/about-us",
   keywords: [
     "Anix Lab",
     "Anix Lab About",
@@ -16,9 +18,7 @@ export const metadata = {
     "digital ecosystem",
     "Anix Lab (formerly Anix7)",
   ],
-  alternates: { canonical: "/page/about-us" },
-  addToSitemap: true,
-};
+});
 
 export default function AboutUs() {
   return (

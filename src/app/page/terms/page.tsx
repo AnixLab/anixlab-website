@@ -1,10 +1,12 @@
 import Hr from "@/components/ui/Hr";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Terms of Use",
   description:
     "Read the terms and conditions for using Anix Lab (formerly Anix7). Your access and use of our platform is governed by these terms.",
+  path: "/page/terms",
   keywords: [
     "Anix Lab terms of use",
     "Anix Lab user agreement",
@@ -18,9 +20,7 @@ export const metadata = {
     "Anix Lab conditions",
     "Anix Lab (formerly Anix7)",
   ],
-  alternates: { canonical: "/page/terms" },
-  addToSitemap: true,
-};
+});
 
 export default function Terms() {
   return (

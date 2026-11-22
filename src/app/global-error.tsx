@@ -4,6 +4,6 @@
 "use client";
 import GlobalErrorLayout from "@/components/errors/GlobalErrorLayout";
 
-export default function GlobalError({ error }: { error: Error }) {
-  return <GlobalErrorLayout error={error} />;
+export default function GlobalError() {
+  return <GlobalErrorLayout />;
 }

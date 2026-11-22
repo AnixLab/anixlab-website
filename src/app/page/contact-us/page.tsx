@@ -1,7 +1,10 @@
-export const metadata = {
+import { createPageMetadata } from "@/lib/metadata";
+
+export const metadata = createPageMetadata({
   title: "Contact Us",
   description:
     "Need help, support, or have suggestions? Contact Anix Lab (formerly Anix7) via email for assistance, support, or collaboration inquiries.",
+  path: "/page/contact-us",
   keywords: [
     "Anix Lab contact",
     "Anix Lab support",
@@ -10,9 +13,7 @@ export const metadata = {
     "Anix Lab collaboration",
     "Anix Lab (formerly Anix7)",
   ],
-  alternates: { canonical: "/page/contact-us" },
-  addToSitemap: true,
-};
+});
 
 export default function ContactUs() {
   return (

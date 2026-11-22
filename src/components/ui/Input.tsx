@@ -1,7 +1,7 @@
 "use client";
 
 import copyToClipboard from "../../utils/CopyToClipboard";
-import { forwardRef, startTransition, useEffect, useRef, useState } from "react";
+import { forwardRef, startTransition, useEffect, useId, useRef, useState } from "react";
 import { twMerge } from "tailwind-merge";
 
 const debounceTime = 200; // ms
@@ -26,6 +26,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     ref,
   ) => {
     const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const generatedId = useId();
+    const inputId = props.id ?? generatedId;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       if (props.value !== undefined) {
@@ -42,6 +44,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className={twMerge("w-full flex flex-col relative", label && "mt-3")}>
         {label && (
           <label
+            htmlFor={inputId}
             className={twMerge(
               "text-xs text-theme-450 font-semibold absolute -top-2.5 left-1.5",
               labelClassName,
@@ -52,10 +55,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         )}
         <input
           ref={ref}
+          id={inputId}
           type={type}
           name={name}
           className={twMerge(
-            "w-full h-9 p-2 my-1.5 outline-hidden border hover:border-theme-450 focus:border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 select-none rounded-lg disabled:cursor-not-allowed disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:placeholder:text-gray-500",
+            "w-full h-9 p-2 my-1.5 outline-hidden border hover:border-theme-450 focus:border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 focus-visible:ring-2 focus-visible:ring-theme-450 select-none rounded-lg disabled:cursor-not-allowed disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:placeholder:text-gray-500",
             className,
           )}
           maxLength={maxLength}
@@ -73,14 +77,19 @@ export function CopyInput({ value, className = "", ...props }: React.HTMLProps<H
   return (
     <div className="relative">
       <Input readOnly defaultValue={value} className={twMerge("pr-8", className)} {...props} />
-      <svg
-        role="button"
-        viewBox="0 0 24 24"
+      <button
+        type="button"
+        aria-label="Copy to clipboard"
         onClick={() => copyToClipboard((value ?? "").toString())}
-        className="fill-theme-450 absolute top-1/2 -translate-y-1/2 right-1 hover:scale-110 cursor-pointer transition-all duration-500"
+        className="absolute top-1/2 -translate-y-1/2 right-1 hover:scale-110 cursor-pointer transition-all duration-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-theme-450 rounded-sm"
       >
-        <path d="M16 20H8a3 3 0 0 1-3-3V7a1 1 0 0 0-2 0v10a5 5 0 0 0 5 5h8a1 1 0 0 0 0-2Zm5-11.06a1.31 1.31 0 0 0-.06-.27v-.09a1.07 1.07 0 0 0-.19-.28l-6-6a1.07 1.07 0 0 0-.28-.19h-.09L14.06 2H10a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8.94Zm-6-3.53L17.59 8H16a1 1 0 0 1-1-1ZM19 15a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3v3a3 3 0 0 0 3 3h3Z" />
-      </svg>
+        <svg
+          viewBox="0 0 24 24"
+          className="fill-theme-450 w-5 h-5"
+        >
+          <path d="M16 20H8a3 3 0 0 1-3-3V7a1 1 0 0 0-2 0v10a5 5 0 0 0 5 5h8a1 1 0 0 0 0-2Zm5-11.06a1.31 1.31 0 0 0-.06-.27v-.09a1.07 1.07 0 0 0-.19-.28l-6-6a1.07 1.07 0 0 0-.28-.19h-.09L14.06 2H10a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8.94Zm-6-3.53L17.59 8H16a1 1 0 0 1-1-1ZM19 15a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3v3a3 3 0 0 0 3 3h3Z" />
+        </svg>
+      </button>
     </div>
   );
 }
@@ -135,7 +144,7 @@ export function ColorInput({ value = "#000000", className = "", ...props }) {
       name=""
       {...props}
       value={value}
-      className={`h-9 px-1 py-0.5 my-1.5 outline-hidden border  border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 select-none rounded-lg ${className}`}
+      className={`h-9 px-1 py-0.5 my-1.5 outline-hidden border border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 focus-visible:ring-2 focus-visible:ring-theme-450 select-none rounded-lg ${className}`}
     />
   );
 }
@@ -225,7 +234,7 @@ export function SliderWithTooltip({
       {/* Tooltip */}
       <div className="relative mr-3 ml-1">
         <div
-          className="absolute -top-12 flex justify-center items-center w-10 h-10 shrink-0 text-white bg-theme-450 rounded-md shadow-md transition-all duration-300 invisible group-hover:visible opacity-0 group-hover:opacity-100 z-20"
+          className="absolute -top-12 flex justify-center items-center w-10 h-10 shrink-0 text-neutral-900 bg-theme-450 rounded-md shadow-md transition-all duration-300 invisible group-hover:visible opacity-0 group-hover:opacity-100 z-20"
           style={{
             left: `calc(${((v - min) / (max - min)) * 100}% - 1rem)`,
           }}
@@ -277,7 +286,7 @@ export function TextArea({
     <div>
       <textarea
         name={name}
-        className={`w-full h-20 min-h-9 max-h-60 p-2 my-1.5 outline-hidden border bg-transparent border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 select-none rounded-lg ${className} `}
+        className={`w-full h-20 min-h-9 max-h-60 p-2 my-1.5 outline-hidden border bg-transparent border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 focus-visible:ring-2 focus-visible:ring-theme-450 select-none rounded-lg ${className} `}
         placeholder={placeholder}
         maxLength={maxLength}
         onChange={handleChange}
@@ -328,7 +337,7 @@ export function Select({
       <select
         name={name}
         value={value}
-        className={`w-full h-9 p-2 my-1.5 outline-hidden border bg-transparent border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 select-none rounded-lg ${className}`}
+        className={`w-full h-9 p-2 my-1.5 outline-hidden border bg-transparent border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 focus-visible:ring-2 focus-visible:ring-theme-450 select-none rounded-lg ${className}`}
         {...props}
       >
         {options.map((option, i) => {

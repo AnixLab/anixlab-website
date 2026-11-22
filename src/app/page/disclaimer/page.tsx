@@ -1,10 +1,12 @@
 import Hr from "@/components/ui/Hr";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = createPageMetadata({
   title: "Disclaimer",
   description:
     "Read the legal disclaimer for Anix Lab (formerly Anix7). Understand limitations of liability, user responsibilities, third-party links, and content usage policies.",
+  path: "/page/disclaimer",
   keywords: [
     "Anix Lab Disclaimer",
     "Anix Lab legal",
@@ -16,9 +18,7 @@ export const metadata = {
     "tools disclaimer",
     "apps disclaimer",
   ],
-  alternates: { canonical: "/page/disclaimer" },
-  addToSitemap: true,
-};
+});
 
 export default function Disclaimer() {
   return (
