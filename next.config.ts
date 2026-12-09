@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
-import { ALLOWED_IMAGE_HOSTS } from "./src/lib/ecosystem";
+import { ALLOWED_IMAGE_HOSTS, ECOSYSTEM_URLS } from "./src/lib/ecosystem";
 
 const isProd = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  env: {
+    NEXT_PUBLIC_ANIXAUTH_URL:
+      process.env.NEXT_PUBLIC_ANIXAUTH_URL ??
+      process.env.ANIXAUTH_URL ??
+      ECOSYSTEM_URLS.auth,
+  },
   images: {
     remotePatterns: ALLOWED_IMAGE_HOSTS.map((hostname) => ({
       protocol: "https",
