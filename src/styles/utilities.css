@@ -29,3 +29,20 @@
     margin: 0;
   }
 }
+
+@keyframes waveMove {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+body:has(#SideBarInput:checked) .tNav .h2 {
+  opacity: 1 !important;
+}
+
+body:not(:has(#SideBarInput:checked)) .tNav .h1 {
+  opacity: 1 !important;
+}

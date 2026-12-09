@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useRef, useState } from "react";
 import type React from "react";
 import { twMerge } from "tailwind-merge";
 import { Button } from "./Button";
@@ -83,13 +83,13 @@ export function PopUpBox({
     setIsAtBottom(scrollHeight - scrollTop - clientHeight <= 10);
   };
 
-  const checkScrollable = () => {
+  const checkScrollable = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
     const { scrollHeight, clientHeight } = el;
     setIsScrollable(scrollHeight > clientHeight);
     handleScroll();
-  };
+  }, [handleScroll]);
 
   const scrollToBottom = () => {
     const el = scrollRef.current;
@@ -163,11 +163,13 @@ export function PopUpBox({
             </div>
 
             {isScrollable && !isAtBottom && (
-              <div
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2"
-                onClick={scrollToBottom}
-              >
-                <button className="animate-bounce">
+              <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
+                <button
+                  type="button"
+                  aria-label="Scroll to bottom"
+                  onClick={scrollToBottom}
+                  className="animate-bounce"
+                >
                   <DoubleDownIcon />
                 </button>
               </div>

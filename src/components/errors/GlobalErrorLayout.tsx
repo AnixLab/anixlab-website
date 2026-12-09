@@ -3,9 +3,15 @@
 // Error boundaries must be Client Components
 "use client";
 import Image from "next/image";
-import Error from "./Error";
+import "@/app/globals.css";
+import ErrorView from "./Error";
 
-export default function GlobalErrorLayout() {
+export default function GlobalErrorLayout({
+  reset,
+}: {
+  error?: Error & { digest?: string };
+  reset?: () => void;
+}) {
   // Next does not expose a reliable status code here; do not invent one.
   return (
     // global-error must include html and body tags
@@ -17,7 +23,7 @@ export default function GlobalErrorLayout() {
             <span className="text-xl font-bold">Anix Lab</span>
           </div>
         </header>
-        <Error />
+        <ErrorView reset={reset} />
       </body>
     </html>
   );

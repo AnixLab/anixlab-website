@@ -105,7 +105,6 @@ export const PasswordInput = forwardRef<HTMLInputElement, InputProps>(
           name={name}
           placeholder={placeholder}
           className={className}
-          aria-label={showPass ? "Hide password" : "Show password"}
           {...props}
         />
         <button
@@ -326,6 +325,7 @@ export function Select({
     <div className={twMerge("w-full flex flex-col relative", label && "mt-3")}>
       {label && (
         <label
+          htmlFor={props.id ?? name}
           className={twMerge(
             "text-xs text-theme-450 font-semibold absolute -top-2.5 left-1.5",
             labelClassName,
@@ -335,6 +335,7 @@ export function Select({
         </label>
       )}
       <select
+        id={props.id ?? name}
         name={name}
         value={value}
         className={`w-full h-9 p-2 my-1.5 outline-hidden border bg-transparent border-theme-450 focus:shadow-[0px_0px_5px_0px] focus:shadow-theme-450 focus-visible:ring-2 focus-visible:ring-theme-450 select-none rounded-lg ${className}`}

@@ -21,6 +21,8 @@ export default function ScrollToTopButton() {
 
   return (
     <button
+      type="button"
+      aria-label="Scroll to top"
       onClick={scrollToTop}
       style={{ display: visible ? "flex" : "none" }}
       className="fixed bottom-17 right-4 rounded-full bg-white dark:bg-neutral-800 p-1.5 cursor-pointer text-theme-450 transition-all z-60 hover:shadow-lg dark:hover:shadow dark:shadow-green-500"

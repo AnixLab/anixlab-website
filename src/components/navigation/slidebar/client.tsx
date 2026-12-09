@@ -51,9 +51,6 @@ export default function SlideBarClient({
 
   return (
     <>
-      <style>
-        {showSideBar ? `.tNav .h2 {opacity: 1 !important;}` : `.tNav .h1 {opacity: 1 !important;}`}
-      </style>
       <input
         type="checkbox"
         ref={checkboxRef}

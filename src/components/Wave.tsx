@@ -57,18 +57,6 @@ export default function Wave() {
             />
           </g>
         </svg>
-        <style>
-          {`
-          @keyframes waveMove {
-            0% {
-              transform: translate3d(-90px, 0, 0);
-            }
-            100% {
-              transform: translate3d(85px, 0, 0);
-            }
-          }
-          `}
-        </style>
       </div>
       <div className="relative bg-theme-150 h-32 md:h-36 dark:bg-neutral-700"></div>
     </div>

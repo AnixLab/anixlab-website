@@ -4,7 +4,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export default function Error() {
+export default function Error({ reset }: { reset?: () => void }) {
   const router = useRouter();
 
   const [timer, setTimer] = useState(6);
@@ -161,10 +161,15 @@ export default function Error() {
         </g>
       </svg>
       <button
+        type="button"
         className="bg-blue-500 text-white px-5 py-3 mt-5 rounded-full hover:bg-blue-600 disabled:opacity-50"
         onClick={() => {
           setTimer(TRY_INTERVAL);
-          router.refresh();
+          if (reset) {
+            reset();
+          } else {
+            router.refresh();
+          }
         }}
         disabled={timer > 0}
       >
