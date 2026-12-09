@@ -35,7 +35,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          latest=$(gh api "repos/${{ github.repository }}/git/ref/heads/main"             --jq '.object.sha' 2>/dev/null || echo "unknown")
+          latest=$(gh api "repos/${{ github.repository }}/git/ref/heads/main" \
+            --jq '.object.sha' 2>/dev/null || echo "unknown")
           echo "This SHA : ${{ github.sha }}"
           echo "Latest   : $latest"
           if [ "$latest" = "unknown" ]; then
@@ -68,7 +69,7 @@ jobs:
         if: steps.staleness.outputs.stale != 'true'
         run: pnpm install --frozen-lockfile
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Run code quality checks
         if: steps.staleness.outputs.stale != 'true'

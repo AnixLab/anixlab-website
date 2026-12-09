@@ -7,9 +7,10 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 concurrency:
-  group: ci-${ github.workflow }-${ github.ref }
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -24,5 +25,17 @@ jobs:
         with:
           node-version: 26
           cache: pnpm
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@anixlab"
       - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
+        env:
+          NEXT_PUBLIC_WEBSITE_URL: "https://www.anixlab.in"
+          NEXT_PUBLIC_ANIXAUTH_URL: "https://auth.anixlab.in"
+          NEXT_PUBLIC_ACCOUNT_URL: "https://account.anixlab.in"
+          ANIXAUTH_URL: "https://auth.anixlab.in"
