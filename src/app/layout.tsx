@@ -1,5 +1,6 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/navigation/Navbar";
 import NoScriptWarning from "@/components/errors/NoScriptWarning";
@@ -80,9 +81,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <head>
-        <DefaultHead />
+        <Suspense fallback={null}>
+          <DefaultHead />
+        </Suspense>
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:underline focus:px-4 focus:py-2"
+        >
+          Skip to main content
+        </a>
         <Providers>
           <div className="absolute w-48 h-56 bg-neutral-500/5 dark:bg-black/15 -z-10 top-0 right-0 rounded-bl-full" />
 
@@ -91,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SlideBar />
             <div className="grow pt-5 md:pt-7 relative transition-all duration-300 md:w-[calc(100%-224px)] border-l border-white/30">
               <div className="px-5 md:px-6 mx-auto max-w-(--breakpoint-xl)">
-                <main>
+                <main id="main-content">
                   <NoScriptWarning />
                   {children}
                 </main>

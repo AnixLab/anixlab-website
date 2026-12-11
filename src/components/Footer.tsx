@@ -60,6 +60,8 @@ const importantLinks = [
   },
 ];
 
+const currentYear = new Date().getFullYear();
+
 export default function Footer() {
   return (
     <footer className="mb-8 mt-12">
@@ -113,7 +115,7 @@ export default function Footer() {
         <div className="inline-flex items-center">
           <span>
             <span className="font-sans">&copy;</span>
-            <span>{new Date().getFullYear()}</span> &nbsp;&middot;&nbsp;&nbsp;
+            <span>{currentYear}</span> &nbsp;&middot;&nbsp;&nbsp;
             <bdi>
               <Link href="/" className=" inline-flex items-center text-lg">
                 Anix Lab

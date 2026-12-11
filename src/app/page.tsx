@@ -4,6 +4,7 @@ import { Paragraph } from "@/components/ui/Paragraph";
 import Section, { CardSection } from "@/components/ui/Section";
 import { getURLPreview } from "@/utils/getURLPreview";
 import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
+import { cacheLife } from "next/cache";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -14,9 +15,13 @@ export const metadata = createPageMetadata({
 });
 
 export default async function Home() {
+  'use cache'
+  cacheLife('hours');
+
   const urls = [ECOSYSTEM_URLS.toolkit, ECOSYSTEM_URLS.pic];
 
-  // getURLPreview always resolves: timeouts and upstream errors use static cards.
+  // getURLPreview is cached via fetch { next: { revalidate: 3600 } } so
+  // upstream failures degrade to static fallback cards without blocking SSR.
   const drops = await Promise.all(urls.map(getURLPreview));
 
   return (

@@ -4,6 +4,9 @@ import { ALLOWED_IMAGE_HOSTS, ECOSYSTEM_URLS } from "./src/lib/ecosystem";
 const isProd = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  cacheComponents: true,
+  partialPrefetching: true,
   reactCompiler: true,
   env: {
     NEXT_PUBLIC_ANIXAUTH_URL:
