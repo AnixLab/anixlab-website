@@ -78,6 +78,16 @@ jobs:
           pnpm run typecheck
           pnpm run test
 
+      - name: Create empty deploy trigger commit
+        if: steps.staleness.outputs.stale != 'true'
+        env:
+          DEPLOY_EMAIL: ${{ vars.DEPLOY_EMAIL }}
+        run: |
+          last_subject=$(git show -s --format=%s "$GITHUB_SHA")
+          git -c user.name="Anix Lab production Deploy" \
+              -c user.email="$DEPLOY_EMAIL" \
+              commit --allow-empty -m "[PRODUCTION] #${GITHUB_SHA::7} | $last_subject"
+
       - name: Install Vercel CLI
         if: steps.staleness.outputs.stale != 'true'
         run: npm install --global vercel@latest
