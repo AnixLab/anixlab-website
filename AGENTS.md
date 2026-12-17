@@ -27,7 +27,7 @@ For detailed domain documentation, refer to the modular guides in [.agents/](fil
 | Web Framework | Next.js 16 (App Router, Turbopack) |
 | Language | TypeScript 5.9 |
 | Styling | Tailwind CSS v4 |
-| Authentication | `@anixlab/auth@1.0.0` (Better Auth client + OAuth 2.1 PKCE fallback) |
+| Authentication | `@anixlab/auth@1.0.4` (Better Auth client via `@anixlab/auth/client` + `.anixlab.in` SSO) |
 
 ---
 

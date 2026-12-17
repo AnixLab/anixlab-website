@@ -35,5 +35,5 @@ export function UserNav() {
 ## Single Sign-On (SSO) Flow
 
 - Authenticated users on `anixlab.in` carry the root cookie `anix.session_token` (and `__Secure-anix.session_token`).
-- Website validates this session token directly against AnixAuth.
-- Local development fallback uses OAuth 2.1 PKCE with callback at `/api/auth/callback`.
+- Website validates this session directly against AnixAuth via `@anixlab/auth/client` (`credentials: "include"`, memory storage) and `@anixlab/auth/server`.
+- Sign-in redirects to `account.anixlab.in/sign-in?redirectTo=...`.

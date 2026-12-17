@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { createAnixAuthClient, createMemoryStorage } from "@anixlab/auth/client";
 import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
-import { sanitizeReturnTo } from "@/lib/returnTo";
+import { buildAccountAuthUrl } from "./redirect";
 import type { Session, User } from "./types";
 
 interface SessionState {
@@ -96,24 +96,16 @@ export function useSession() {
   return { data: state.data, isPending: state.isPending };
 }
 
-function buildAccountAuthUrl(path: "/sign-in" | "/sign-up", returnTo?: string): string {
-  const safePath = sanitizeReturnTo(
-    returnTo ?? (window.location.pathname + window.location.search),
-  );
-  const redirectTo = new URL(safePath, window.location.origin).href;
-  const target = new URL(path, ECOSYSTEM_URLS.account);
-  target.searchParams.set("redirectTo", redirectTo);
-  return target.href;
-}
-
 export function signIn(returnTo?: string) {
   if (typeof window === "undefined") return;
-  window.location.assign(buildAccountAuthUrl("/sign-in", returnTo));
+  const target = returnTo ?? window.location.pathname + window.location.search;
+  window.location.assign(buildAccountAuthUrl("/sign-in", target, window.location.origin));
 }
 
 export function signUp(returnTo?: string) {
   if (typeof window === "undefined") return;
-  window.location.assign(buildAccountAuthUrl("/sign-up", returnTo));
+  const target = returnTo ?? window.location.pathname + window.location.search;
+  window.location.assign(buildAccountAuthUrl("/sign-up", target, window.location.origin));
 }
 
 export function signOut(options?: { fetchOptions?: { onSuccess?: () => void } }) {

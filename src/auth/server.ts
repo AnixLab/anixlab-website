@@ -1,31 +1,16 @@
+import "server-only";
+
+import { cache } from "react";
 import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
-import {
-  getSession as getSdkSession,
-  extractBearerToken,
-  extractAuthCredentials,
-  protectRoute,
-  hasRequiredRole,
-} from "@anixlab/auth/server";
+import { getSession as getSdkSession } from "@anixlab/auth/server";
+import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
 import type { Session, User } from "./types";
 
 export const SESSION_COOKIE_NAME = "anix.session_token";
 export const SECURE_SESSION_COOKIE_NAME = "__Secure-anix.session_token";
 
-export {
-  getSdkSession,
-  extractBearerToken,
-  extractAuthCredentials,
-  protectRoute,
-  hasRequiredRole,
-};
-
-export async function getSession(req?: NextRequest): Promise<Session | null> {
-  const authUrl =
-    process.env.NEXT_PUBLIC_ANIXAUTH_URL ??
-    process.env.ANIXAUTH_URL ??
-    "https://auth.anixlab.in";
-
+async function resolveSession(req?: NextRequest): Promise<Session | null> {
   let token: string | undefined;
   let cookieHeader: string | undefined;
 
@@ -45,7 +30,6 @@ export async function getSession(req?: NextRequest): Promise<Session | null> {
         .map((c) => `${c.name}=${c.value}`)
         .join("; ");
     } catch {
-      // In cases where cookies() is called outside request lifecycle
       return null;
     }
   }
@@ -54,7 +38,7 @@ export async function getSession(req?: NextRequest): Promise<Session | null> {
 
   try {
     const sdkSession = await getSdkSession({
-      authUrl,
+      authUrl: ECOSYSTEM_URLS.auth,
       token,
       cookieHeader,
       request: req,
@@ -78,13 +62,10 @@ export async function getSession(req?: NextRequest): Promise<Session | null> {
       emailVerified: sdkSession.user.emailVerified,
     };
 
-    // Tokens stay server-side. Callers of this helper must never serialize
-    // the SDK session object to the browser.
-    return {
-      user,
-      expiresAt,
-    };
+    return { user, expiresAt };
   } catch {
     return null;
   }
 }
+
+export const getSession = cache(resolveSession);

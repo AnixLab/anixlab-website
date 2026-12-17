@@ -59,8 +59,8 @@ anixlab-website/
 Authentication in `anixlab-website` integrates seamlessly with **AnixAuth** (`auth.anixlab.in`):
 
 - **Domain-wide SSO**: Users authenticated in any `.anixlab.in` service automatically stay authenticated here via `anix.session_token` (and `__Secure-anix.session_token`).
-- **Session Verification**: Uses `getSdkSession()` from `@anixlab/auth/server` for SSR and `useSession()` from `@anixlab/auth/client` for UI navigation items.
-- **OAuth 2.1 PKCE Fallback**: RFC 7636 authorization code flow with PKCE for local development or cross-origin sessions.
+- **Session Verification**: Uses `getSession()` from `@anixlab/auth/server` for SSR and `createAnixAuthClient()` from `@anixlab/auth/client` with `credentials: "include"` for client UI navigation items.
+- **Sign-In Flow**: Redirects users to `account.anixlab.in/sign-in` (with a sanitized `redirectTo` back to `www.anixlab.in`).
 
 ### AnixLab Ecosystem Ports & Services Matrix
 
