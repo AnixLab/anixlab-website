@@ -76,7 +76,7 @@ export async function getURLPreview(url: string): Promise<URLPreview> {
       return fallbackPreview(url);
     }
 
-    return parsed.data;
+    return { ...parsed.data, data: { ...parsed.data.data, url } };
   } catch (error) {
     console.warn("[URL preview] fetch failed", error instanceof Error ? error.message : "unknown");
     return fallbackPreview(url);

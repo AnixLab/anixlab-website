@@ -18,7 +18,7 @@ export default async function Home() {
   'use cache'
   cacheLife('hours');
 
-  const urls = [ECOSYSTEM_URLS.toolkit, ECOSYSTEM_URLS.pic];
+  const urls = [ECOSYSTEM_URLS.toolkit];
 
   // getURLPreview is cached via fetch { next: { revalidate: 3600 } } so
   // upstream failures degrade to static fallback cards without blocking SSR.

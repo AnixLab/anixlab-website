@@ -1,72 +1,33 @@
-/**
- * Single source of truth for ecosystem hosts, the canonical site URL and the
- * SSO cookie domain. Docs, redirects, metadata and navigation must agree.
- */
 export const SSO_COOKIE_DOMAIN = ".anixlab.in";
 
-const DEFAULT_APP_URLS = {
-  website: "https://www.anixlab.in",
-  auth: "https://auth.anixlab.in",
-  account: "https://account.anixlab.in",
-  admin: "https://admin.anixlab.in",
-  toolkit: "https://toolkit.anixlab.in",
-  pic: "https://pic.anixlab.in",
-  amp: "https://amp.anixlab.in",
+const clean = (url: string | undefined, fallback: string) => {
+  const trimmed = url?.trim();
+  return (trimmed && trimmed.length > 0 ? trimmed : fallback).replace(/\/+$/, "");
+};
+
+export const ECOSYSTEM_URLS = {
+  website: clean(process.env.NEXT_PUBLIC_WEBSITE_URL, "https://www.anixlab.in"),
+  auth: clean(
+    process.env.NEXT_PUBLIC_ANIXAUTH_URL ?? process.env.ANIXAUTH_URL,
+    "https://auth.anixlab.in",
+  ),
+  account: clean(process.env.NEXT_PUBLIC_ACCOUNT_URL, "https://account.anixlab.in"),
+  admin: clean(process.env.NEXT_PUBLIC_ADMIN_URL, "https://admin.anixlab.in"),
+  toolkit: clean(process.env.NEXT_PUBLIC_TOOLKIT_URL, "https://toolkit.anixlab.in"),
+  pic: clean(process.env.NEXT_PUBLIC_PIC_URL, "https://pic.anixlab.in"),
+  amp: clean(process.env.NEXT_PUBLIC_AMP_URL, "https://amp.anixlab.in"),
 } as const;
 
-export type EcosystemApp = keyof typeof DEFAULT_APP_URLS;
-
-const APP_ENV_KEYS: Record<EcosystemApp, string> = {
-  website: "NEXT_PUBLIC_WEBSITE_URL",
-  auth: "NEXT_PUBLIC_ANIXAUTH_URL",
-  account: "NEXT_PUBLIC_ACCOUNT_URL",
-  admin: "NEXT_PUBLIC_ADMIN_URL",
-  toolkit: "NEXT_PUBLIC_TOOLKIT_URL",
-  pic: "NEXT_PUBLIC_PIC_URL",
-  amp: "NEXT_PUBLIC_AMP_URL",
-};
-
-function normalized(value: string): string {
-  return value.replace(/\/+$/, "");
-}
-
-function appUrl(app: EcosystemApp): string {
-  const override =
-    process.env[APP_ENV_KEYS[app]] ?? (app === "auth" ? process.env.ANIXAUTH_URL : undefined);
-  return normalized(override?.trim() ? override : DEFAULT_APP_URLS[app]);
-}
-
-export const ECOSYSTEM_URLS: Record<EcosystemApp, string> = {
-  website: appUrl("website"),
-  auth: appUrl("auth"),
-  account: appUrl("account"),
-  admin: appUrl("admin"),
-  toolkit: appUrl("toolkit"),
-  pic: appUrl("pic"),
-  amp: appUrl("amp"),
-};
-
-/** Canonical absolute site URL. `requestOrigin` wins over env in dev/preview. */
 export function getBaseUrl(requestOrigin?: string): string {
-  const configured = process.env.BASE_URL;
-
-  return normalized(
-    requestOrigin ?? (configured?.trim() ? configured : getBaseUrlFromEnvironment()),
-  );
+  if (requestOrigin) return requestOrigin.replace(/\/+$/, "");
+  if (process.env.BASE_URL?.trim()) return process.env.BASE_URL.trim().replace(/\/+$/, "");
+  return process.env.NODE_ENV === "production" ? ECOSYSTEM_URLS.website : "http://localhost:3020";
 }
 
-function getBaseUrlFromEnvironment(): string {
-  return process.env.NODE_ENV === "production"
-    ? ECOSYSTEM_URLS.website
-    : "http://localhost:3020";
-}
-
-/** Production uses root-domain cookies so SSO works across subdomains. */
 export function getCookieDomain(): string | undefined {
   return process.env.NODE_ENV === "production" ? SSO_COOKIE_DOMAIN : undefined;
 }
 
-/** Hosts permitted by the Next image optimizer (see next.config.ts). */
 export const ALLOWED_IMAGE_HOSTS: readonly string[] = [
   "lh3.googleusercontent.com",
   "avatars.githubusercontent.com",

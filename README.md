@@ -74,9 +74,11 @@ Authentication in `anixlab-website` integrates seamlessly with **AnixAuth** (`au
 | **AnixAMP** | `http://localhost:3050` | `https://amp.anixlab.in` | High-Fidelity Music Player & Cloud |
 | **AniPic** | `http://localhost:3060` | `https://pic.anixlab.in` | Creative Image & Asset Studio |
 
-All ecosystem hosts are defined once in `src/lib/ecosystem.ts`. Override them with
-`NEXT_PUBLIC_<APP>_URL` (for example `NEXT_PUBLIC_TOOLKIT_URL` or `NEXT_PUBLIC_PIC_URL`);
-the canonical site URL comes from `BASE_URL` (production default `https://www.anixlab.in`).
+All ecosystem hosts are defined directly in `src/lib/ecosystem.ts` and read from:
+`NEXT_PUBLIC_WEBSITE_URL`, `NEXT_PUBLIC_ANIXAUTH_URL` (or `ANIXAUTH_URL`),
+`NEXT_PUBLIC_ACCOUNT_URL`, `NEXT_PUBLIC_ADMIN_URL`, `NEXT_PUBLIC_TOOLKIT_URL`,
+`NEXT_PUBLIC_PIC_URL`, and `NEXT_PUBLIC_AMP_URL`.
+The canonical site URL comes from `BASE_URL` (production default `https://www.anixlab.in`).
 Production SSO cookies use the confirmed `.anixlab.in` domain.
 
 ---
