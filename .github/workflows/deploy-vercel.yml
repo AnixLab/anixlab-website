@@ -52,7 +52,7 @@ jobs:
 
       - name: Setup pnpm
         if: steps.staleness.outputs.stale != 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 12.23.0
 
